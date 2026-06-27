@@ -1,0 +1,275 @@
+{
+  "groups": {
+    "JAPAN_PREMIUM": {
+      "brands": [
+        "TOYOTA",
+        "HONDA",
+        "LEXUS"
+      ],
+      "retentionFactor": 1.15,
+      "kmPenalty": 2.5,
+      "depreciation": [
+        {
+          "maxYears": 0,
+          "rate": 0.9
+        },
+        {
+          "maxYears": 3,
+          "rate": 0.78
+        },
+        {
+          "maxYears": 5,
+          "rate": 0.68
+        },
+        {
+          "maxYears": 7,
+          "rate": 0.58
+        },
+        {
+          "maxYears": 99,
+          "rate": 0.45
+        }
+      ]
+    },
+    "KOREA_CHINA": {
+      "brands": [
+        "HYUNDAI",
+        "KIA",
+        "MG"
+      ],
+      "retentionFactor": 0.95,
+      "kmPenalty": 3,
+      "depreciation": [
+        {
+          "maxYears": 0,
+          "rate": 0.85
+        },
+        {
+          "maxYears": 3,
+          "rate": 0.7
+        },
+        {
+          "maxYears": 5,
+          "rate": 0.55
+        },
+        {
+          "maxYears": 7,
+          "rate": 0.42
+        },
+        {
+          "maxYears": 99,
+          "rate": 0.3
+        }
+      ]
+    },
+    "GERMAN_LUXURY": {
+      "brands": [
+        "MERCEDES-BENZ",
+        "MERCEDES",
+        "BMW",
+        "AUDI"
+      ],
+      "retentionFactor": 0.85,
+      "kmPenalty": 6,
+      "depreciation": [
+        {
+          "maxYears": 0,
+          "rate": 0.88
+        },
+        {
+          "maxYears": 3,
+          "rate": 0.78
+        },
+        {
+          "maxYears": 5,
+          "rate": 0.68
+        },
+        {
+          "maxYears": 7,
+          "rate": 0.62
+        },
+        {
+          "maxYears": 99,
+          "rate": 0.55
+        }
+      ]
+    },
+    "PORSCHE": {
+      "brands": [
+        "PORSCHE"
+      ],
+      "retentionFactor": 1.05,
+      "kmPenalty": 4,
+      "depreciation": [
+        {
+          "maxYears": 0,
+          "rate": 0.92
+        },
+        {
+          "maxYears": 3,
+          "rate": 0.82
+        },
+        {
+          "maxYears": 5,
+          "rate": 0.72
+        },
+        {
+          "maxYears": 7,
+          "rate": 0.65
+        },
+        {
+          "maxYears": 99,
+          "rate": 0.55
+        }
+      ]
+    },
+    "EV_VINFAST": {
+      "brands": [
+        "VINFAST"
+      ],
+      "retentionFactor": 0.95,
+      "kmPenalty": 3.5,
+      "depreciation": [
+        {
+          "maxYears": 0,
+          "rate": 0.95
+        },
+        {
+          "maxYears": 3,
+          "rate": 0.85
+        },
+        {
+          "maxYears": 5,
+          "rate": 0.75
+        },
+        {
+          "maxYears": 7,
+          "rate": 0.6
+        },
+        {
+          "maxYears": 99,
+          "rate": 0.45
+        }
+      ]
+    },
+    "SUV_PICKUP": {
+      "brands": [
+        "FORD",
+        "CHEVROLET",
+        "MITSUBISHI"
+      ],
+      "retentionFactor": 0.95,
+      "kmPenalty": 3.5,
+      "depreciation": [
+        {
+          "maxYears": 0,
+          "rate": 0.85
+        },
+        {
+          "maxYears": 3,
+          "rate": 0.7
+        },
+        {
+          "maxYears": 5,
+          "rate": 0.55
+        },
+        {
+          "maxYears": 7,
+          "rate": 0.42
+        },
+        {
+          "maxYears": 99,
+          "rate": 0.3
+        }
+      ]
+    },
+    "NICHE": {
+      "brands": [
+        "NISSAN",
+        "PEUGEOT",
+        "SUBARU",
+        "VOLKSWAGEN",
+        "MAZDA"
+      ],
+      "retentionFactor": 0.88,
+      "kmPenalty": 4,
+      "depreciation": [
+        {
+          "maxYears": 0,
+          "rate": 0.85
+        },
+        {
+          "maxYears": 3,
+          "rate": 0.7
+        },
+        {
+          "maxYears": 5,
+          "rate": 0.55
+        },
+        {
+          "maxYears": 7,
+          "rate": 0.42
+        },
+        {
+          "maxYears": 99,
+          "rate": 0.3
+        }
+      ]
+    },
+    "SMALL_CARS": {
+      "brands": [
+        "SUZUKI"
+      ],
+      "retentionFactor": 0.97,
+      "kmPenalty": 2.8,
+      "depreciation": [
+        {
+          "maxYears": 0,
+          "rate": 0.85
+        },
+        {
+          "maxYears": 3,
+          "rate": 0.7
+        },
+        {
+          "maxYears": 5,
+          "rate": 0.55
+        },
+        {
+          "maxYears": 7,
+          "rate": 0.42
+        },
+        {
+          "maxYears": 99,
+          "rate": 0.3
+        }
+      ]
+    }
+  },
+  "defaultProfile": {
+    "retentionFactor": 0.9,
+    "kmPenalty": 3,
+    "depreciation": [
+      {
+        "maxYears": 0,
+        "rate": 0.85
+      },
+      {
+        "maxYears": 3,
+        "rate": 0.7
+      },
+      {
+        "maxYears": 5,
+        "rate": 0.55
+      },
+      {
+        "maxYears": 7,
+        "rate": 0.42
+      },
+      {
+        "maxYears": 99,
+        "rate": 0.3
+      }
+    ]
+  }
+}

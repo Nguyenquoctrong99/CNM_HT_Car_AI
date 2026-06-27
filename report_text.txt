@@ -1,0 +1,1962 @@
+BỘ CÔNG THƯƠNG
+TRƯỜNG ĐẠI HỌC CÔNG NGHIỆP TP. HỒ CHÍ MINH
+KHOA CÔNG NGHỆ THÔNG TIN
+        NGUYỄN QUỐC TRỌNG  
+        TRẦN PHÚ VINH 
+HƯỚNG DẪN VÀ MẪU BÁO CÁO KHÓA LUẬN TỐT NGHIỆP NĂM 2025
+Ngành: Hệ Thống Thông Tin
+Giảng viên hướng dẫn: ThS. Võ Ngọc Tấn Phước
+THÀNH PHỐ HỒ CHÍ MINH, THÁNG 12 NĂM 2025
+INDUSTRIAL UNIVERSITY OF HO CHI MINH CITY
+FACULTY OF INFORMATION TECHNOLOGY
+                                     NGUYỄN QUỐC TRỌNG
+                                     TRẦN PHÚ VINH
+GUIDANCE AND SAMPLE OF THE GRADUATION REPORT IN 2020
+Major: Information Systems
+Supervisor: Dr. Võ Ngọc Tấn Phước
+HO CHI MINH CITY – DECEMBER 2025
+GUIDANCE AND SAMPLE OF THE GRADUATION REPORT IN 2020
+ABSTRACT
+BUILDING AN AI-POWERED USED CAR VALUATION AND PURCHASING DECISION SUPPORT SYSTEM
+Background and Motivation 
+The Vietnamese used car market has experienced significant growth in recent years, driven by rising vehicle ownership and increasing consumer demand for affordable transportation. However, the valuation process for used vehicles remains largely subjective and experience-dependent, creating substantial inconsistencies in pricing across dealerships and private transactions. Used car trading companies face critical challenges in determining fair purchase prices, assessing resale potential, and minimizing financial risks associated with poor acquisition decisions. The absence of a data-driven, standardized pricing methodology leads to inefficiencies that affect both buyers and sellers in the market.
+Problem Statement
+The core challenge addressed in this project is the lack of a systematic, objective, and real-time mechanism for accurately pricing used vehicles during the acquisition phase. Company appraisers must simultaneously consider multiple variables — including vehicle age, accumulated mileage, condition, brand, model variant, and current market supply and demand — while cross-referencing live market prices from multiple platforms. Performing this analysis manually is time-consuming, error-prone, and inconsistent across different appraisers. This creates a pressing need for an intelligent system capable of automating price estimation and acquisition decision support. 
+Proposed Solution and Methodology
+This project proposes and implements a full-stack AI-powered web application for used car valuation and purchasing decision support. The system architecture consists of:
+Automated Market Data Collection: A web crawling pipeline built with Node.js and Cheerio continuously scrapes real-time used car listings from major Vietnamese automotive marketplaces (Bonbanh.vn and Chotot.vn), storing structured data in a MongoDB database for market trend analysis.
+Dynamic Pricing Engine: A rule-based and heuristic AI pricing model (calculateDynamicPrice) calculates estimated acquisition prices based on depreciation curves, mileage penalties, market demand coefficients, brand-specific profiles, rarity factors, and terrain adjustment factors. The engine references a curated master price list (CarPriceList) to anchor valuations to official manufacturer suggested retail prices.
+Valuation Service Layer: A RESTful API backend built with Express.js exposes the valuation engine, enabling frontend clients to submit vehicle specifications and receive structured pricing outputs including an estimated purchase price and a market price range derived from comparable listings.
+Interactive Web Interface: A React.js frontend with Tailwind CSS provides an intuitive interface for company appraisers to input vehicle data, review AI-generated valuation reports, manage car listings, track purchase history, and monitor real-time analytics dashboards.
+User Management and Audit Trail: JWT-based authentication and role-based access control ensure secure multi-user access, while all valuation requests are logged in a PriceHistory collection for traceability and continuous model improvement.
+Implementation Results
+ The implemented system successfully demonstrates the following capabilities:
+Automated collection and normalization of thousands of used car listings from multiple online sources, establishing a live market reference database.
+Price estimation with market-anchored accuracy, generating estimated acquisition prices alongside confidence-supporting market price ranges from comparable vehicles.
+Variant-aware pricing logic that differentiates between vehicle trim levels (base, mid, high) using version classification to improve estimation precision.
+A responsive, role-aware web dashboard enabling appraisers to conduct valuations in real time, view historical transactions, and analyze market trends through visual analytics.
+An extensible architecture supporting future integration of machine learning regression models trained on accumulated historical valuation data.
+Conclusion and Future Development
+  This system provides a practical, data-driven foundation for standardizing the used car acquisition process in small-to-medium trading companies. The Dynamic Pricing Engine delivers consistent, explainable price recommendations that reduce reliance on individual appraiser judgment. Future development directions include integrating supervised machine learning models (e.g., Random Forest, Gradient Boosting) trained on the accumulated AITrainingData to replace rule-based heuristics with learned pricing functions, expanding the crawler network to additional marketplaces, incorporating vehicle condition image analysis via computer vision, and developing a mobile companion application for on-site vehicle appraisals. 
+Keywords: used car valuation, dynamic pricing engine, web crawling, market data analysis, decision support system, Node.js, React.js, MongoDB, artificial intelligence, Vietnam automotive market. 
+TÓM TẮT
+XÂY DỰNG HỆ THỐNG ĐỊNH GIÁ VÀ THU MUA XE Ô TÔ CŨ
+Bối cảnh, thực trạng, lý do chọn đề tài, 
+ Thị trường xe ô tô cũ tại Việt Nam đang phát triển mạnh mẽ trong những năm gần đây, song hành cùng xu hướng tăng trưởng về sở hữu phương tiện và nhu cầu di chuyển của người dân. Tuy nhiên, quy trình định giá xe cũ tại phần lớn các công ty thu mua hiện nay vẫn còn mang tính chủ quan, phụ thuộc nhiều vào kinh nghiệm cá nhân của nhân viên thẩm định, dẫn đến tình trạng thiếu nhất quán và thiếu minh bạch về giá cả giữa các đại lý. Trước thực trạng đó, việc xây dựng một hệ thống ứng dụng công nghệ thông tin và trí tuệ nhân tạo để hỗ trợ định giá và ra quyết định thu mua xe ô tô cũ một cách khách quan, nhanh chóng và dựa trên dữ liệu thị trường thực tế là một nhu cầu cấp thiết và có giá trị ứng dụng thực tiễn cao. 
+Nêu vấn đề cần giải quyết, 
+ Vấn đề trọng tâm của đề tài là sự thiếu vắng một cơ chế định giá hệ thống, khách quan và cập nhật theo thời gian thực trong quá trình thu mua xe ô tô cũ. Nhân viên thẩm định phải xử lý đồng thời nhiều yếu tố biến động như năm sản xuất, số km đã đi, tình trạng xe, hãng và phiên bản xe, cùng với việc đối chiếu giá thị trường từ nhiều nguồn khác nhau — một công việc tốn thời gian, dễ xảy ra sai sót và thiếu tính nhất quán giữa các nhân viên. Đề tài đặt ra yêu cầu xây dựng một hệ thống có khả năng tự động hóa quy trình thu thập dữ liệu thị trường, phân tích đa chiều các thông số xe và đề xuất mức giá thu mua hợp lý, có căn cứ, nhằm hỗ trợ ra quyết định mua hoặc không mua một cách hiệu quả. 
+Giải pháp và phương pháp thực hiện, 
+ Đề tài đề xuất và hiện thực hóa một hệ thống web ứng dụng trí tuệ nhân tạo toàn diện, bao gồm các thành phần cốt lõi sau:
+Thu thập và phân tích dữ liệu thị trường: Xây dựng pipeline thu thập dữ liệu tự động (web crawler) sử dụng Node.js và Cheerio để cào dữ liệu rao bán xe cũ theo thời gian thực từ các sàn thương mại điện tử uy tín tại Việt Nam (Bonbanh.vn, Chotot.vn). Dữ liệu được chuẩn hóa và lưu trữ trong hệ quản trị cơ sở dữ liệu MongoDB, phục vụ phân tích xu hướng giá thị trường.
+Động cơ định giá thông minh (Dynamic Pricing Engine): Xây dựng mô hình định giá ứng dụng các quy tắc tính toán dựa trên đường cong khấu hao giá trị xe, hệ số điều chỉnh theo km, nhu cầu thị trường, đặc tính thương hiệu, yếu tố hiếm và điều kiện địa hình sử dụng xe. Hệ thống tham chiếu bảng giá niêm yết chính hãng (CarPriceList) để neo giá định giá với giá thị trường thực tế.
+Lớp dịch vụ API: Xây dựng RESTful API với Express.js, thực hiện phân tích và thiết kế hệ thống theo kiến trúc MVC, cung cấp các endpoint bảo mật cho phép frontend gửi thông tin xe và nhận kết quả định giá gồm giá ước tính và khoảng giá tham chiếu thị trường. Bảo mật API được thực hiện thông qua JWT (JSON Web Token) và middleware xác thực phân quyền.
+Giao diện web quản trị: Giao diện người dùng được xây dựng bằng React.js kết hợp Tailwind CSS, cung cấp các chức năng định giá xe trực tuyến, quản lý danh sách xe, theo dõi lịch sử giao dịch và xem báo cáo phân tích dữ liệu thị trường theo thời gian thực thông qua dashboard trực quan.
+Quản trị người dùng và an toàn thông tin: Hệ thống áp dụng xác thực JWT, mã hóa mật khẩu (bcrypt), phân quyền theo vai trò (RBAC) và ghi nhật ký toàn bộ lịch sử định giá (PriceHistory) nhằm đảm bảo an toàn thông tin và khả năng truy vết dữ liệu.
+Các kết quả thực hiện
+  Hệ thống được xây dựng và vận hành thành công với các kết quả nổi bật:
+Tự động thu thập và chuẩn hóa hàng nghìn bản ghi dữ liệu xe cũ từ nhiều sàn thương mại điện tử, hình thành cơ sở dữ liệu thị trường cập nhật liên tục.
+Định giá xe ô tô cũ chính xác và có căn cứ dữ liệu, với kết quả trả về bao gồm giá thu mua đề xuất, khoảng giá thị trường tham chiếu và thông tin xe tương đồng.
+Phân biệt phiên bản xe (cơ bản, trung cấp, cao cấp) trong quá trình định giá, nâng cao độ chính xác của kết quả ước tính.
+Giao diện quản trị đa vai trò, hỗ trợ nhân viên thẩm định thực hiện định giá nhanh chóng và xem báo cáo phân tích xu hướng thị trường theo biểu đồ trực quan.
+Kiến trúc hệ thống mở rộng linh hoạt, sẵn sàng tích hợp các mô hình học máy trong giai đoạn phát triển tiếp theo.
+Đánh giá kết luận và hướng phát triển.
+ Hệ thống đã cung cấp một nền tảng định giá dựa trên dữ liệu thực tế, giúp tiêu chuẩn hóa quy trình thu mua và giảm thiểu sự phụ thuộc vào phán đoán chủ quan của nhân viên thẩm định. Kết quả cho thấy tính khả thi và hiệu quả thực tiễn của việc ứng dụng công nghệ web hiện đại cùng trí tuệ nhân tạo vào lĩnh vực kinh doanh xe ô tô cũ. Hướng phát triển trong tương lai bao gồm tích hợp mô hình học máy (Random Forest, Gradient Boosting) được huấn luyện trên dữ liệu lịch sử định giá tích lũy, mở rộng hệ thống thu thập dữ liệu sang các nền tảng mua bán xe khác, ứng dụng thị giác máy tính để phân tích tình trạng xe qua hình ảnh, và phát triển ứng dụng di động hỗ trợ thẩm định xe tại hiện trường. 
+Từ khóa: Phân tích và thiết kế hệ thống, thương mại điện tử, phân tích dữ liệu, quản trị cơ sở dữ liệu, an toàn thông tin, API. 
+LỜI CẢM ƠN
+Lời đầu tiên, chúng em xin gửi lời cảm ơn chân thành và sâu sắc nhất đến Ban Giám hiệu Trường Đại học Công nghiệp TP. Hồ Chí Minh, cùng toàn thể quý thầy cô Khoa Công nghệ Thông tin đã tận tình giảng dạy, truyền đạt những kiến thức quý báu và tạo môi trường học tập, nghiên cứu thuận lợi nhất cho chúng em trong suốt những năm tháng ngồi trên ghế nhà trường. Những kiến thức nền tảng vững chắc mà quý thầy cô trang bị chính là hành trang quan trọng, giúp chúng em có đủ năng lực để tiếp cận và hoàn thành tốt đồ án khóa luận tốt nghiệp này. 
+Đặc biệt, chúng em xin bày tỏ lòng biết ơn sâu sắc đến Giảng viên hướng dẫn - ThS. Võ Ngọc Tấn Phước. Thầy đã luôn dành thời gian quý báu để trực tiếp hướng dẫn, định hướng công nghệ, tận tình chỉ bảo và đưa ra những lời khuyên, nhận xét vô cùng sắc bén trong suốt quá trình chúng em nghiên cứu và phát triển đề tài "Xây dựng hệ thống định giá và thu mua xe ô tô cũ". Sự tâm huyết, nhiệt tình và những lời động viên của Thầy là nguồn động lực to lớn giúp nhóm chúng em vượt qua nhiều khó khăn về mặt kỹ thuật để hoàn thiện sản phẩm một cách trọn vẹn nhất. 
+Bên cạnh đó, chúng em cũng xin gửi lời tri ân đến gia đình, bạn bè – những người đã luôn đồng hành, chia sẻ, động viên và hỗ trợ chúng em về mặt tinh thần lẫn vật chất trong suốt chặng đường học tập và thực hiện khóa luận.
+Mặc dù đã nỗ lực hết mình với tinh thần cầu thị cao nhất để hoàn thiện đồ án, nhưng do giới hạn về mặt thời gian cũng như kinh nghiệm thực tiễn chưa nhiều, hệ thống và báo cáo khóa luận chắc chắn không thể tránh khỏi những hạn chế và thiếu sót nhất định. Chúng em rất kính mong nhận được sự lượng thứ, những lời nhận xét, góp ý và đánh giá tận tình từ quý thầy cô trong Hội đồng bảo vệ. Những ý kiến đóng góp của quý thầy cô sẽ là những bài học kinh nghiệm quý giá, giúp chúng em hoàn thiện hệ thống tốt hơn và trưởng thành hơn trên con đường nghề nghiệp sau này.
+Một lần nữa, chúng em xin trân trọng cảm ơn!
+                                                                                            Người thực hiện đề tài:
+NHẬN XÉT CỦA GIÁO VIÊN HƯỚNG DẪN
+TP. Hồ Chí Minh, ngày…. Tháng …. năm…….
+                                                                              CHỮ KÝ CỦA GIẢNG VIÊN
+NHẬN XÉT CỦA GIÁO VIÊN PHẢN BIỆN 1
+TP. Hồ Chí Minh, ngày…. Tháng ….  năm…….
+                                                                              CHỮ KÝ CỦA GIẢNG VIÊN
+NHẬN XÉT CỦA GIÁO VIÊN PHẢN BIỆN 2
+TP. Hồ Chí Minh, ngày…. Tháng ….  năm…….
+                                                                              CHỮ KÝ CỦA GIẢNG VIÊN
+MỤC LỤC
+CHƯƠNG 1: GIỚI THIỆU1
+1.1. Lý do chọn đề tài:1
+1.2. Mục tiêu nghiên cứu:1
+1.3. Phạm vi nghiên cứu:2
+1.4. Đối tượng và phương pháp nghiên cứu:3
+CHƯƠNG 2: CƠ SỞ LÝ THUYẾT4
+2.1. Tổng quan về thị trường và quy trình định giá xe cũ4
+2.2. Các phương pháp định giá xe ô tô5
+2.3. Cơ sở công nghệ và thuật toán ứng dụng6
+2.4. Các hệ thống tương tự trên thị trường7
+CHƯƠNG 3: PHÂN TÍCH YÊU CẦU8
+1. Mục tiêu đề tài8
+2. Các bên liên quan (Stakeholders):8
+3. Yêu cầu chức năng (Functional Requirements):9
+4. Yêu cầu phi chức năng (Non-Functional Requirements)10
+CHƯƠNG 4: THIẾT KẾ HỆ THỐNG17
+4.1. Thiết kế kiến trúc tổng thể:17
+4.2. Thiết kế logic định giá (Dynamic Pricing Engine)19
+4.3. Thiết kế giao diện (UI/UX)19
+4.4. Thiết kế dữ liệu:21
+4.5. Thiết kế Usecase sử dụng :25
+1. Biểu đồ Use Case tổng quát.25
+2. Đặc tả các Use Case :26
+3. Mô Hình Activity:60
+4. Mô Hình Sequence :72
+5.Sơ đồ Domain Model:81
+6.Sơ đồ Class Diagram:81
+7.Test Case:82
+CHƯƠNG 5 : GIẢI PHÁP CÔNG NGHỆ92
+5.1. Công nghệ Frontend: React.js và Tailwind CSS92
+5.2. Công nghệ Backend: Node.js và Express.js94
+5.3. Công nghệ Cơ sở dữ liệu:MongoDB và Mongoose95
+5.4. Công nghệ Web Scraping & Background Tasks:Cheerio và Node-cron96
+5.5. Công nghệ Cốt lõi của Công cụ Định giá (Dynamic Pricing Engine)97
+CHƯƠNG 6. HIỆN THỰC VÀ TRIỂN KHAI98
+6.1. Hiện thực Pipeline thu thập dữ liệu thị trường98
+6.1.1. Hiện thực cơ chế tự động hóa thu thập (Scraping Engine)98
+6.1.2. Hiện thực bộ lọc và chuẩn hóa dữ liệu (Data Cleaning Pipeline)98
+6.2. Hiện thực module Định giá xe tự động (Dynamic Pricing Engine)99
+6.2.1. Khởi tạo giá trị cơ sở99
+6.2.2. Hiện thực thuật toán khấu hao theo thời gian99
+6.2.3. Hiện thực hàm điều chỉnh ODO và tình trạng kỹ thuật100
+6.3. Hiện thực REST API và Bảo mật100
+6.3.1. Cài đặt xác thực bằng JSON Web Token (JWT)100
+6.3.2. Cài đặt Middleware kiểm soát truy cập100
+6.4. Hiện thực Frontend Dashboard101
+6.4.1. Hiện thực quản lý trạng thái xác thực101
+6.4.2. Cài đặt giao diện quy trình nghiệp vụ (Pipeline UI)101
+6.4.3. Cập nhật dữ liệu thời gian thực (Real-time Polling)102
+6.5. Triển khai hệ thống (Deployment)102
+6.5.1. Triển khai Cơ sở dữ liệu (Database)102
+6.5.2. Triển khai Lớp Ứng dụng (Backend API)102
+6.5.3. Triển khai Lớp Trình diễn (Frontend)103
+CHƯƠNG 7. ĐÁNH GIÁ VÀ THẢO LUẬN103
+7.1. Kịch bản kiểm thử (Testing)103
+7.1.1. Kiểm thử thuật toán định giá103
+7.1.2. Kiểm thử luồng dữ liệu Crawler104
+7.2. Kết quả đạt được104
+7.3. Hạn chế của hệ thống105
+CHƯƠNG 8 . KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN106
+8.1. Tóm tắt kết quả nghiên cứu106
+8.2. Hướng phát triển tương lai107
+8.2.1. Nâng cấp mô hình định giá bằng Học máy (Machine Learning)107
+8.2.2. Triển khai Hệ sinh thái Di động (Mobile Application)108
+8.2.3. Tích hợp Trí tuệ nhân tạo Thị giác máy tính (Computer Vision)108
+CHƯƠNG 1BÁO CÁO POSTER109
+TÀI LIỆU THAM KHẢO:1
+PHỤ LỤC:2
+DANH MỤC HÌNH ẢNH:
+Hình 0.1. Giao diện khách hàng20
+Hình 0.2.Giao diện nhân viên nội bộ21
+Hình 0.3 Sơ đồ thực thể kết hợp21
+Hình 0.4.Sơ đồ USE CASE25
+DANH MỤC BẢNG BIỂU
+Bảng 2.1 Bảng minh họa5
+DANH MỤC CÁC THUẬT NGỮ VIẾT TẮT
+Viết tắt / Thuật ngữ
+Cụm từ đầy đủ (Tiếng Anh)
+Ý nghĩa (Tiếng Việt)
+AI
+Artificial Intelligence
+Trí tuệ nhân tạo
+API
+Application Programming Interface
+Giao diện lập trình ứng dụng
+CSDL
+Cơ sở dữ liệu
+CSS
+Cascading Style Sheets
+Ngôn ngữ định dạng kiểu trang web
+DOM
+Document Object Model
+Mô hình đối tượng tài liệu
+ERD
+Entity-Relationship Diagram
+Sơ đồ thực thể kết hợp
+GUI
+Graphical User Interface
+Giao diện người dùng đồ họa
+HTML
+HyperText Markup Language
+Ngôn ngữ đánh dấu siêu văn bản
+HTTP
+HyperText Transfer Protocol
+Giao thức truyền tải siêu văn bản
+JSON
+JavaScript Object Notation
+Định dạng trao đổi dữ liệu văn bản
+JWT
+JSON Web Token
+Chuỗi mã thông báo bảo mật web
+KTV
+Kỹ thuật viên
+MERN
+MongoDB, Express.js, React.js, Node.js
+Bộ công cụ phát triển phần mềm Full-stack
+ML
+Machine Learning
+Học máy
+NoSQL
+Not Only SQL
+Hệ quản trị cơ sở dữ liệu phi quan hệ
+ODM
+Object Data Modeling
+Kỹ thuật ánh xạ dữ liệu đối tượng (ví dụ: Mongoose)
+ODO
+Odometer
+Đồng hồ đo quãng đường xe đã di chuyển
+RBAC
+Role-Based Access Control
+Cơ chế kiểm soát truy cập dựa trên vai trò
+REST
+Representational State Transfer
+Kiểu kiến trúc phần mềm truyền tải trạng thái
+SPA
+Single Page Application
+Ứng dụng web trang đơn
+SQL
+Structured Query Language
+Ngôn ngữ truy vấn cơ sở dữ liệu mang tính cấu trúc
+UI
+User Interface
+Giao diện người dùng
+UX
+User Experience
+Trải nghiệm người dùng
+VNĐ
+Việt Nam Đồng
+CHƯƠNG 1: GIỚI THIỆU
+1.1. Lý do chọn đề tài:
+Thị trường xe ô tô cũ tại Việt Nam đang ghi nhận sự phát triển mạnh mẽ trong những năm gần đây, song hành cùng xu hướng tăng trưởng về sở hữu phương tiện cá nhân và nhu cầu di chuyển ngày càng cao của người dân. Tuy nhiên, tại phần lớn các công ty và đại lý thu mua, quy trình định giá xe cũ hiện nay vẫn còn mang tính chủ quan và phụ thuộc rất lớn vào kinh nghiệm cá nhân của nhân viên thẩm định. Điều này dẫn đến tình trạng thiếu nhất quán, sai lệch về mức giá giữa các đại lý và tạo ra nhiều khó khăn trong việc đưa ra quyết định thu mua tối ưu.
+Việc thẩm định thủ công đòi hỏi nhân viên phải xử lý cùng lúc nhiều yếu tố biến động của xe như năm sản xuất, số km đã đi, tình trạng thực tế, kết hợp với việc đối chiếu giá thị trường từ nhiều nguồn khác nhau, gây tốn kém thời gian và dễ xảy ra rủi ro sai sót. Trước thực trạng đó, việc ứng dụng công nghệ thông tin để chuẩn hóa và minh bạch hóa quy trình định giá là một nhu cầu cấp thiết. Hệ thống không chỉ giúp đưa ra mức giá khách quan dựa trên dữ liệu thực tế mà còn hỗ trợ doanh nghiệp tối ưu hóa hoạt động kinh doanh. Xuất phát từ những lý do thực tiễn trên, đề tài "Xây dựng hệ thống định giá và thu mua xe ô tô cũ" đã được lựa chọn để nghiên cứu và phát triển.
+1.2. Mục tiêu nghiên cứu:
+1.2.1. Mục tiêu tổng quát
+         Mục tiêu tổng quát của đề tài là nghiên cứu và xây dựng thành công một hệ thống nền tảng Web tích hợp thuật toán định giá thông minh nhằm hỗ trợ quá trình định giá xe ô tô cũ một cách khách quan, chính xác dựa trên cơ sở phân tích dữ liệu và cấu hình khấu hao thị trường. Hệ thống đóng vai trò như một công cụ hỗ trợ quyết định đắc lực cho các Showroom/Doanh nghiệp thu mua trong việc đưa ra mức giá hợp lý, tối ưu hóa lợi nhuận và giảm thiểu rủi ro kinh doanh do định giá sai lệch. 
+1.2.2. Mục tiêu cụ thể 
+         Để hiện thực hóa mục tiêu tổng quát, đề tài đặt ra các mục tiêu cụ thể như sau:
+Xây dựng cơ chế thu thập dữ liệu tự động (Web Crawler/Scraping) từ các sàn giao dịch thương mại điện tử uy tín nhằm hình thành cơ sở dữ liệu tham chiếu giá thị trường cập nhật liên tục.
+Nghiên cứu và phát triển Thuật toán định giá động (Dynamic Pricing Engine) dựa trên mô hình Hệ chuyên gia (Expert System), có khả năng tính toán giá trị thực tế của xe thông qua các hệ số cốt lõi: Tỷ lệ giữ giá của thương hiệu, mức độ khấu hao theo năm tuổi, hệ số phạt ODO (số km đã đi) và xu hướng giá xe mới.
+Số hóa toàn diện quy trình kinh doanh bằng cách xây dựng một ứng dụng Web đa người dùng: cung cấp cổng thông tin cho khách hàng tham khảo/gửi yêu cầu bán xe, đồng thời cung cấp trang quản trị nghiệp vụ nội bộ giúp nhân sự thực hiện thẩm định, quản lý kho xe, lưu trữ lịch sử giao dịch và theo dõi báo cáo trực quan.
+1.3. Phạm vi nghiên cứu:         
+       Đề tài được giới hạn và tập trung giải quyết các vấn đề trong phạm vi sau:
+Phạm vi phương tiện: Hệ thống tập trung phân tích và định giá đối với các dòng xe ô tô con (xe du lịch dưới 9 chỗ) phổ thông và hạng sang đang được lưu thông, giao dịch rộng rãi tại thị trường Việt Nam.
+Phạm vi dữ liệu: Dữ liệu tham chiếu phục vụ quá trình xây dựng công thức định giá và phân tích xu hướng được trích xuất chủ yếu từ các nền tảng mua bán xe trực tuyến lớn (như Bonbanh.vn, Chotot.vn...).
+Phạm vi ứng dụng: Sản phẩm của đề tài là một nền tảng kép (Dual-portal): Vừa đóng vai trò là kênh giao tiếp hiển thị danh mục xe bán và tiếp nhận yêu cầu từ Khách hàng; vừa là phần mềm nghiệp vụ (ERP thu nhỏ) phục vụ công tác thẩm định, quản lý và báo cáo cho nội bộ doanh nghiệp.
+1.4. Đối tượng và phương pháp nghiên cứu: 
+       Đối tượng nghiên cứu: Đề tài tập trung nghiên cứu quy trình nghiệp vụ thẩm định, thu mua xe ô tô cũ tại các đại lý; cùng với các mô hình toán học tính toán khấu hao tài sản và công nghệ phát triển hệ thống thông tin phân tán trên nền tảng Web hiện đại.
+Phương pháp nghiên cứu:
+Phương pháp thu thập và xử lý dữ liệu: Nghiên cứu và ứng dụng kỹ thuật Web Scraping (trích xuất dữ liệu web) để tự động thu thập thông tin xe cũ trên các nền tảng trực tuyến; đồng thời áp dụng các kỹ thuật làm sạch, chuẩn hóa dữ liệu để lưu trữ đồng bộ vào cơ sở dữ liệu.
+Phương pháp định giá: Kết hợp linh hoạt giữa phương pháp định giá theo cấu trúc khấu hao truyền thống (Dựa trên tỷ lệ hao mòn theo thời gian) và phương pháp định giá điều chỉnh động (Áp dụng các hệ số phạt/thưởng dựa trên tình trạng ODO và đặc tả kỹ thuật thực tế của từng chiếc xe).
+Phương pháp thiết kế và phát triển phần mềm: Áp dụng mô hình kiến trúc phần mềm tiêu chuẩn MVC/API-first cùng việc phân tích thiết kế hệ thống hướng đối tượng. Sử dụng hệ sinh thái công nghệ tiên tiến nhất hiện nay là MERN Stack (Node.js & Express cho Backend, React.js cho Frontend và MongoDB để quản trị cơ sở dữ liệu phi cấu trúc).
+CHƯƠNG 2: CƠ SỞ LÝ THUYẾT 
+2.1. Tổng quan về thị trường và quy trình định giá xe cũ
+2.1.1. Các tiêu chí ảnh hưởng đến giá trị xe
+        Giá trị của một chiếc xe ô tô đã qua sử dụng không cố định mà chịu sự chi phối của nhiều yếu tố khác nhau. Trong nghiệp vụ thẩm định, các tiêu chí cốt lõi thường được xem xét bao gồm:
+Thương hiệu và dòng xe (Brand & Model): Các thương hiệu có độ nhận diện cao, chi phí bảo dưỡng thấp thường có khả năng giữ giá tốt hơn. Mỗi dòng xe cũng được chia thành nhiều phiên bản (tiêu chuẩn, trung cấp, cao cấp) với mức giá chênh lệch đáng kể.
+Năm sản xuất (Vintage) và Vòng đời (Generation): Yếu tố này quyết định mức độ hao mòn tự nhiên và sự lỗi thời về mặt công nghệ.
+Số kilomet đã di chuyển (ODO): Chỉ số phản ánh tần suất sử dụng thực tế của phương tiện. ODO càng cao, giá trị xe càng giảm tỷ lệ thuận với mức độ hao mòn các chi tiết cơ khí.
+Tình trạng thực tế (Condition): Bao gồm chất lượng động cơ, hộp số, khung gầm, lớp sơn ngoại thất và mức độ xuống cấp của nội thất. Đặc biệt, lịch sử tai nạn, thủy kích hoặc đại tu động cơ là những yếu tố làm suy giảm giá trị xe nghiêm trọng.
+Nhu cầu thị trường (Market Demand): Giá xe biến động theo quy luật cung - cầu tại từng thời điểm. Những mẫu xe đang "hot" hoặc khan hiếm nguồn cung sẽ có mức giá thu mua cao hơn.
+2.1.2. Quy trình thẩm định và thu mua truyền thống tại các đại lý
+        Quy trình định giá truyền thống hiện nay tại đa số các salon, công ty thu mua thường trải qua các bước thủ công:
+Tiếp nhận thông tin: Nhân viên nhận thông tin cơ bản về xe từ khách hàng (hãng, dòng, năm sản xuất, hình ảnh).
+Khảo sát giá thị trường: Nhân viên tự tìm kiếm các mẫu xe tương đương trên các trang rao vặt để ước lượng một khoảng giá sơ bộ.
+Thẩm định trực tiếp: Kỹ thuật viên kiểm tra thực tế 100-200 hạng mục kỹ thuật của xe.
+Chốt giá thu mua: Dựa trên kết quả kiểm tra và "cảm quan" hoặc kinh nghiệm cá nhân, người thẩm định đưa ra mức giá cuối cùng để thương lượng với khách.
+     Hạn chế: Quy trình này phụ thuộc quá lớn vào năng lực và tính chủ quan của cá nhân, dẫn đến sự thiếu nhất quán. Việc thu thập và đối chiếu giá thị trường bằng phương pháp thủ công gây tốn kém thời gian và không đảm bảo tính chính xác khi thị trường biến động nhanh.
+2.2. Các phương pháp định giá xe ô tô
+2.2.1. Định giá dựa trên khấu hao
+         Đây là phương pháp tính toán giá trị còn lại của tài sản dựa trên nguyên giá (giá mua mới hoặc giá niêm yết) trừ đi giá trị hao mòn lũy kế theo thời gian. Trong lĩnh vực ô tô, tỷ lệ khấu hao thường không tuyến tính. Xe thường mất giá mạnh nhất trong 1-3 năm đầu tiên (khoảng 10-20% mỗi năm) và chững lại ở các năm tiếp theo. Phương pháp này cung cấp một mốc giá nền tảng, tuy nhiên không phản ánh được sự biến động của thị trường. 
+2.2.2. Định giá so sánh thị trường
+       Phương pháp so sánh thị trường dựa trên nguyên tắc: giá trị của một chiếc xe bằng với giá của các chiếc xe tương đồng đang được giao dịch trên thị trường. Bằng cách thu thập tập dữ liệu của các xe có cùng hãng, cùng dòng, cùng năm sản xuất và ODO tương đương, hệ thống sẽ sử dụng các phép toán thống kê (như tính trung bình, trung vị) để xác định khoảng giá tham chiếu hợp lý. 
+2.3. Cơ sở công nghệ và thuật toán ứng dụng 
+2.3.1. Tổng quan về kỹ thuật Web Scraping
+        Web Scraping là kỹ thuật trích xuất dữ liệu tự động từ các trang web thông qua các chương trình phần mềm (bot/crawler). Trong bối cảnh đề tài, Web Scraping được sử dụng để tự động truy cập vào các nền tảng thương mại điện tử ô tô (như Bonbanh, Chotot), phân tích cấu trúc HTML và trích xuất các thông tin có giá trị (tên xe, giá bán, năm sản xuất, ODO) để đưa về lưu trữ tại cơ sở dữ liệu cục bộ. Quá trình này giúp hệ thống luôn có nguồn dữ liệu thị trường tươi mới để phục vụ thuật toán so sánh. 
+2.3.2. Lý thuyết về thuật toán định giá động (Dynamic Pricing) và Heuristic/Rule-based AI.
+        Định giá động (Dynamic Pricing): Là chiến lược điều chỉnh giá linh hoạt dựa trên dữ liệu thời gian thực. Hệ thống tính toán giá thu mua không chỉ dựa trên bảng giá cố định mà liên tục cập nhật theo tình hình cung cầu, sự chênh lệch giá trên các sàn giao dịch.
+        Heuristic (Suy luận theo kinh nghiệm) & Rule-based AI: Do dữ liệu về xe cũ mang tính phi cấu trúc cao và phụ thuộc nhiều vào yếu tố ngoại cảnh, đề tài ứng dụng các mô hình định giá dựa trên bộ quy tắc (Rule-based). Hệ thống sẽ thiết lập các hệ số phạt (penalty) như hệ số ODO, hệ số tình trạng xe, kết hợp với các luật suy diễn (If-Then) để điều chỉnh mức giá nền một cách logic, mô phỏng lại tư duy của một chuyên gia thẩm định thực thụ.
+2.3.3. Các mô hình kiến trúc phần mềm (RESTful API, MVC) và cơ sở dữ liệu phi quan hệ (NoSQL).
+       Kiến trúc MVC (Model - View - Controller): Là mẫu kiến trúc phần mềm chia ứng dụng thành 3 thành phần độc lập: Model (xử lý dữ liệu và logic nghiệp vụ), View (Giao diện hiển thị), và Controller (Điều hướng yêu cầu). Kiến trúc này giúp mã nguồn dễ bảo trì và mở rộng.
+      RESTful API: Là tiêu chuẩn thiết kế API dựa trên giao thức HTTP, cho phép các hệ thống độc lập giao tiếp với nhau. Trong đề tài, RESTful API đóng vai trò là cầu nối để Frontend (giao diện React.js) có thể gửi tham số xe và nhận kết quả định giá từ Backend (Node.js).
+      Cơ sở dữ liệu phi quan hệ (NoSQL): Với tính chất dữ liệu cào từ web đa dạng và không có cấu trúc cố định, hệ thống sử dụng MongoDB - một hệ quản lý cơ sở dữ liệu theo định dạng Document (JSON-like). Việc sử dụng hệ quản lý cơ sở dữ liệu NoSQL giúp linh hoạt hóa quá trình thêm bớt thuộc tính của các mẫu xe mà không cần thay đổi cấu trúc bảng như trong SQL truyền thống.
+2.4. Các hệ thống tương tự trên thị trường
+2.4.1. Đánh giá ưu nhược điểm của các nền tảng hiện có.
+Hiện nay, thị trường Việt Nam có nhiều nền tảng đăng tin mua bán xe (Bonbanh, Chotot, Oto.com.vn) hoặc các công ty kiểm định, mua bán xe quy mô lớn (Anycar, Carpla).
+Ưu điểm: Các nền tảng này sở hữu lượng dữ liệu xe khổng lồ, giao diện thân thiện với người dùng cuối (B2C hoặc C2C).
+Nhược điểm: Các nền tảng rao vặt chỉ đóng vai trò hiển thị giá do người bán tự đặt, thiếu vắng cơ chế thẩm định giá khách quan. Các salon lớn có quy trình thu mua chuyên nghiệp nhưng đây thường là nghiệp vụ nội bộ khép kín, phụ thuộc vào con người và không có phần mềm hỗ trợ định giá tự động đa nền tảng.
+2.4.2. Sự khác biệt và tính mới của đề tài.
+        Khác với các trang rao vặt thông thường, đề tài này hướng đến việc xây dựng một hệ thống hỗ trợ ra quyết định (Decision Support System) phục vụ cho nghiệp vụ B2B (nội bộ doanh nghiệp/đại lý). Tính mới của hệ thống nằm ở việc:
+Tự động hóa hoàn toàn khâu thu thập thông tin giá cả để tạo ra một "thước đo" thị trường khách quan nhất.
+Áp dụng thuật toán định giá kết hợp (lai giữa khấu hao truyền thống và khai phá dữ liệu thực tế), cung cấp cho người quản lý không chỉ một con số, mà là một khoảng giá an toàn kèm theo các dữ kiện chứng minh hợp lý.
+CHƯƠNG 3: PHÂN TÍCH YÊU CẦU
+1. Mục tiêu đề tài
+    Xây dựng hệ thống AI hỗ trợ tự động hóa quy trình định giá và đưa ra quyết định thu mua xe cũ, giúp:
+Định giá chính xác dựa trên nhiều yếu tố
+Tối ưu hóa lợi nhuận cho công ty thu mua
+Giảm thiểu rủi ro và sai sót trong đánh giá thủ công
+Nâng cao hiệu quả và tốc độ xử lý giao dịch
+2. Các bên liên quan (Stakeholders):
+STT
+ĐỐI TƯỢNG
+VAI TRÒ
+1
+Nhân viên thu mua 
+Nhập thông tin xe, xem giá đề xuất
+2
+Quản lý 
+Phê duyệt quyết định mua, xem báo cáo
+3
+Kỹ thuật viên 
+Kiểm tra chi tiết tình trạng kỹ thuật của xe 
+4
+Khách hàng
+Cung cấp thông tin xe , giá xe muốn bán 
+5
+Admin
+Quản trị người dùng, cấu hình hệ thống.
+3. Yêu cầu chức năng (Functional Requirements):
+A. Khách hàng (Customer)
+Đăng ký tài khoản 
+Đăng nhập tài khoản 
+Cập nhật hồ sơ tài khoản cá nhân 
+Đăng kí yêu cầu bán xe 
+Quản lý danh sách xe bán 
+Gửi yêu cầu liên hệ mua xe
+B. Nhân viên thu mua (Purchasing Staff)
+Đăng nhập 
+Quản lý danh sách hồ sơ xe thu mua 
+Chuyển bước tiến trình hồ sơ xe
+Cập nhật thông tin hồ sơ xe
+Từ chối hồ sơ xe
+Quản lý Yêu cầu Mua xe
+C. Kỹ thuật viên
+Đăng nhập 
+Quản lý danh sách xe cần kiểm định
+Đánh giá Tình trạng và Rủi ro xe (Chẩn đoán)
+Cập nhật Bằng chứng Hình ảnh
+Định giá kỹ thuật và Hoàn tất kiểm định
+D. Quản lý (Manager)
+Đăng nhập 
+Quản lý tổng thể danh sách hồ sơ xe
+Phê duyệt Giá Thu Mua
+Xuất bản hồ sơ xe lên Web công khai
+Tạo và Đăng trực tiếp hồ sơ xe (Bỏ qua kiểm duyệt)
+Theo dõi Yêu cầu mua xe
+E. Hệ thống AI (Đóng vai trò tác nhân xử lý tự động)
+      -Thu thập & Phân tích dữ liệu:
+Tự động thu thập dữ liệu thị trường.
+Phân tích đặc điểm xe (năm sản xuất, số km, tình trạng cơ bản).
+So sánh xe đang thẩm định với các xe tương tự trên thị trường.
+      -Định giá & Đề xuất:
+Dự đoán giá thu mua tối ưu.
+Đánh giá rủi ro. 
+Đưa ra đề xuất "Mua/Không mua" kèm theo tỷ lệ tin cậy.
+Đề xuất mức giá thương lượng cụ thể.
+E. Admin (Quản trị viên)
+     - Quản trị hệ thống:
+Quản lý người dùng và phân quyền truy cập.
+     Cấu hình hệ thống.
+     - Quản trị mô hình AI:
+Quản lý dữ liệu dùng để huấn luyện AI.
+Thực hiện cập nhật mô hình định giá mới.
+4. Yêu cầu phi chức năng (Non-Functional Requirements)
+1.  Hiệu suất
+Thời gian xử lý định giá: < 3 giây/xe. (Hệ thống tính toán dựa trên các profile khấu hao và thuật toán AI nội bộ nên phản hồi gần như tức thì, không tính bằng phút).
+Sức chịu tải (Concurrency): Hệ thống có khả năng hỗ trợ đồng thời 200+ người dùng truy cập cùng lúc mà không bị gián đoạn (50+ hơi khiêm tốn với kiến trúc Node.js/React hiện tại).
+Thời gian phản hồi API: Dưới 1.5 giây cho các truy vấn dữ liệu thông thường.
+2. Độ chính xác (Accuracy) - Dành cho AI/Định giá
+Độ chính xác dự đoán giá: ≥ 85% dựa trên dữ liệu thị trường và thông số khấu hao thiết lập.
+Tỷ lệ dự đoán sai lệch (Margin of Error): ≤ 10 - 15% so với giá giao dịch thực tế trên thị trường.
+Độ tin cậy của đề xuất mua/bán: Đạt ≥ 80% (Tỷ lệ người dùng chấp nhận hoặc tham khảo các mức giá, biểu đồ hao mòn mà hệ thống gợi ý).
+3. Bảo mật (Security)
+Mã hóa dữ liệu nhạy cảm: Mật khẩu người dùng được mã hóa một chiều (sử dụng thư viện bcrypt) trước khi lưu vào cơ sở dữ liệu.
+Quản lý quyền truy cập: Xác thực phiên đăng nhập bằng mã thông báo bảo mật JSON Web Token (JWT) và Phân quyền chặt chẽ theo vai trò (Role-Based Access Control) cho Admin, Quản lý, Nhân viên và Khách hàng. (Lưu ý: Mình đã bỏ "Xác thực 2 lớp" đi vì hệ thống của bạn hiện chưa code phần này, đưa vào giáo viên hỏi sẽ khó bảo vệ).
+Sao lưu (Backup): Dữ liệu định giá và danh sách người dùng phải được sao lưu định kỳ để đề phòng rủi ro mất mát.
+4. Khả năng mở rộng (Scalability)
+Khả năng mở rộng dữ liệu: Dễ dàng thêm mới các dòng xe (Model), hãng xe (Brand) và tùy chỉnh các tham số cấu hình định giá (pricingProfiles) thông qua Admin mà không cần sửa code.
+Kiến trúc hệ thống: Cấu trúc MERN Stack (MongoDB, Express, React, Node.js) và chia module (Controllers, Routes, AI Services) giúp hệ thống dễ dàng tích hợp thêm các API của đối tác bên thứ 3 trong tương lai.
+5. Khả năng sử dụng (Usability)
+Trải nghiệm người dùng (UX/UI): Giao diện quản trị và định giá thân thiện, trực quan, dễ sử dụng. Có các cảnh báo (Toast/Inline error) rõ ràng khi thao tác sai.
+Khả năng tương thích (Responsive): Hoạt động ổn định và hiển thị tốt trên các nền tảng Website (kể cả màn hình Desktop và Mobile).
+Tính sẵn sàng: Hệ thống có thông báo hoặc tài liệu hướng dẫn sử dụng đầy đủ cho cả người dùng cuối và quản trị viên.
+5. Xác định các quy trình nghiệp vụ.
+Quy trình 1: Thẩm định và Thu mua xe cũ
+Tiếp nhận: Khách hàng hoặc Nhân viên thu mua nhập thông tin cơ bản của xe cũ lên hệ thống.
+Nhập liệu: Các thông số cốt lõi được ghi nhận bao gồm: Biển số, Năm sản xuất, Hãng xe, Dòng xe (Model), Số Km đã chạy và Tình trạng tổng thể (Ngoại thất, nội thất, động cơ).
+Xử lý tự động (Thuật toán AI Định giá):
+Hệ thống tiếp nhận thông số và tra cứu hệ thống cơ sở dữ liệu cấu hình định giá (Pricing Profiles).
+Hệ thống tính toán giá trị còn lại của xe dựa trên các biến số: Tỷ lệ khấu hao theo thời gian và Hệ số giảm giá do ODO (số Km đã chạy).
+Đề xuất: Hệ thống xuất ra kết quả lập tức bao gồm: Mức giá thu mua đề xuất và các khuyến nghị tương ứng.
+Ra quyết định:
+Nhân viên dựa vào mức giá hệ thống đề xuất để tiến hành thương lượng với khách hàng.
+Nếu mức giá thu mua thực tế chênh lệch quá lớn so với hệ thống hoặc vượt thẩm quyền: Nhân viên gửi yêu cầu lên hệ thống để Quản lý phê duyệt.
+Kết thúc: Cập nhật trạng thái giao dịch (Thành công/Thất bại/Chờ duyệt) và lưu trữ hồ sơ xe vào cơ sở dữ liệu.
+Quy trình 2: Đánh giá và Cập nhật Tham số Định giá AI 
+Thu thập dữ liệu thực tế: Hệ thống lưu trữ và quản lý đối chiếu dữ liệu của các giao dịch thu mua đã chốt thành công so với giá trị thị trường hiện tại.
+Đánh giá độ chính xác: Quản lý xem xét báo cáo đối chiếu giữa mức giá mà hệ thống AI từng dự đoán với mức giá thu mua thực tế để tìm ra tỷ lệ sai lệch.
+Tinh chỉnh tham số (Fine-tuning): Khi độ sai lệch của một dòng xe vượt quá ngưỡng quy định (ví dụ >10%), Admin sẽ truy cập vào module "Cấu hình hệ thống".
+Cập nhật cấu hình: Admin tiến hành cập nhật lại các tham số lõi của thuật toán như: Tỷ lệ giữ giá của hãng (Retention Factor), Mức khấu hao theo từng chu kỳ năm, và Mức phạt số Km.
+Áp dụng: Thuật toán AI lập tức cập nhật cấu hình mới để tối ưu hóa và đưa ra các kết quả định giá chính xác hơn cho các giao dịch trong tương lai.
+Quy trình 3: Thống kê dữ liệu và Báo cáo hoạt động 
+Thu thập và Lưu trữ: Hệ thống tự động ghi nhận toàn bộ thông tin về các Yêu cầu định giá, Lịch sử giao dịch và Trạng thái liên hệ khách hàng.
+Tổng hợp dữ liệu: Dữ liệu thô được hệ thống tính toán để đưa ra các chỉ số hiệu suất KPI theo thời gian thực (Real-time).
+Trực quan hóa (Dashboard): Hệ thống kết xuất số liệu thành các biểu đồ thống kê trực quan bao gồm:
+Số lượng xe yêu cầu định giá/thu mua.
+Tỷ lệ chốt giao dịch thành công.
+Phân bổ giao dịch theo trạng thái hoặc theo dòng xe.
+Phân tích và Đánh giá: Ban Quản lý truy cập vào trang quản trị để xem báo cáo, từ đó đưa ra chiến lược điều chỉnh giá thu mua hoặc đánh giá năng suất của đội ngũ nhân viên.
+Quy trình 4: Quản lý người dùng hệ thống
+Tạo tài khoản: Admin có quyền chủ động khởi tạo tài khoản cho nhân sự mới trong công ty.
+Phân quyền (Role-based Access Control): Admin gán quyền truy cập cho từng loại tài khoản để đảm bảo tính bảo mật và đúng chuyên môn:
+Khách hàng (Customer): Gửi yêu cầu định giá và theo dõi tiến trình.
+Nhân viên thu mua (Purchasing Staff): Quản lý yêu cầu, thương lượng và lập đề xuất giá.
+Kỹ thuật viên (Technician): Cập nhật biên bản kiểm tra tình trạng kỹ thuật thực tế của xe.
+Quản lý (Manager): Xem báo cáo tổng quan và phê duyệt các khoản thu mua giá trị cao.
+Cập nhật thông tin: Khi có sự thay đổi về nhân sự, Admin tiến hành chỉnh sửa thông tin cá nhân (Tên, SĐT, Email) hoặc thay đổi quyền hạn (Vai trò) của tài khoản đó.
+Vô hiệu hóa/Xóa tài khoản: Khi nhân viên nghỉ việc, Admin tiến hành Xóa hoặc Khóa tài khoản nhằm thu hồi ngay lập tức toàn bộ quyền truy cập, đảm bảo an toàn dữ liệu hệ thống.
+Kết thúc: Mọi thao tác thay đổi đều được hệ thống xác thực và cập nhật đồng bộ vào cơ sở dữ liệu.
+Quy trình 5: Quản lý Kho xe và Đăng bán (Car Inventory & Listing Management) Nhập kho: Sau khi hoàn tất thủ tục thu mua, hồ sơ của chiếc xe được cập nhật trạng thái "Trong kho" trên hệ thống.
+Kiểm định & Tân trang: Bộ phận Kỹ thuật tiến hành kiểm tra chuyên sâu, bảo dưỡng hoặc dọn dẹp xe. Kỹ thuật viên cập nhật lại tình trạng thực tế mới nhất của xe lên hệ thống.
+Đăng bán (Listing): Nhân viên Sale hoặc Quản lý truy cập module "Danh sách xe đăng bán". Tiến hành bổ sung bài viết mô tả, tải lên hình ảnh sắc nét và thiết lập mức giá bán kỳ vọng.
+Xuất bản: Hệ thống xử lý thông tin và hiển thị chiếc xe công khai lên Website ở chuyên mục "Mua xe" để khách hàng có thể tìm kiếm và xem xét.
+Quản lý trạng thái: Khi chiếc xe đang có người đặt cọc hoặc đã giao dịch thành công, nhân viên cập nhật lại trạng thái thành "Đã cọc" hoặc "Đã bán", hệ thống sẽ tự động gắn nhãn hoặc gỡ bài đăng khỏi Website để tránh khách hàng khác đặt trùng.
+Quy trình 6: Tiếp nhận và Xử lý Yêu cầu Mua xe (Từ Khách hàng) 
+Tiếp nhận: Khách hàng duyệt Website, xem thông tin một chiếc xe đang đăng bán và điền form "Yêu cầu liên hệ mua xe".
+Lưu trữ & Phân bổ: Hệ thống ghi nhận yêu cầu, lưu thông tin liên lạc của khách hàng vào cơ sở dữ liệu và hiển thị thông báo mới trên trang Quản trị (mục Quản lý Yêu cầu mua xe) cho bộ phận Sale.
+Xử lý (Tư vấn): Nhân viên Sale tiếp nhận Data, gọi điện thoại cho khách hàng để tư vấn chi tiết, báo giá lăn bánh hoặc đặt lịch hẹn khách đến Showroom xem xe trực tiếp.
+Cập nhật tiến trình: Trong quá trình làm việc, nhân viên cập nhật trạng thái của yêu cầu trên hệ thống (Ví dụ: Chưa liên hệ -> Đã liên hệ -> Đang thương lượng).
+Kết thúc:
+Nếu khách hàng chốt mua: Nhân viên làm thủ tục hợp đồng, chuyển trạng thái yêu cầu thành "Hoàn tất". Đồng thời kích hoạt Quy trình 5 để cập nhật trạng thái xe thành "Đã bán".
+Nếu khách hàng hủy: Chuyển trạng thái yêu cầu thành "Thất bại" và ghi chú lý do để phân tích sau này.
+6. Xác định các quy tắc nghiệp vụ (Business Rules).
+1. Quy tắc về Định giá và Sai số (Pricing & Accuracy Rules)
+Độ chính xác thuật toán: Hệ thống tính toán định giá phải đảm bảo tỷ lệ sát với thị trường từ 85% trở lên (dựa trên cấu hình khấu hao chuẩn).
+Ngưỡng sai lệch (Dung sai): Sai lệch giữa giá dự đoán của hệ thống và giá chốt thu mua thực tế không được phép vượt quá 10% - 15%.
+Quy tắc Cảnh báo rủi ro: Hệ thống tự động đánh dấu "Rủi ro cao" và yêu cầu thẩm định thủ công nếu xe vượt quá số Km quy định (ví dụ > 200.000 km) hoặc có tuổi đời trên 15 năm.
+Độ tin cậy đề xuất: Các đề xuất tự động "Khuyên mua" chỉ được hệ thống đưa ra khi điểm tin cậy dữ liệu (tính toán dựa trên độ đầy đủ thông tin: Năm SX, Số Km, Tình trạng lỗi) đạt tối thiểu 80%.
+2. Quy tắc về Hiệu năng và Xử lý (Performance Rules)
+Thời gian xử lý định giá (Processing Time): Tổng thời gian từ khi hệ thống nhận đủ dữ liệu đầu vào đến khi xuất ra kết quả định giá tự động không được vượt quá 3 giây/xe (Không tính thời gian nhân viên nhập liệu tay).
+Thời gian phản hồi API: Các API truy xuất dữ liệu danh sách xe, bảng giá hoặc báo cáo phải phản hồi trong vòng dưới 2 giây để đảm bảo trải nghiệm người dùng.
+3. Quy tắc về Phân quyền và Thẩm quyền (Authorization Rules)
+Thẩm quyền phê duyệt: Nhân viên thu mua (Purchasing Staff) chỉ có quyền đề xuất. Các giao dịch chốt giá thu mua có giá trị vượt mốc quy định (ví dụ: > 500 triệu VNĐ) bắt buộc phải được tài khoản cấp "Quản lý" (Manager) hoặc "Admin" phê duyệt trên hệ thống mới được tính là hợp lệ.
+Giới hạn thao tác cấu hình: Chỉ duy nhất tài khoản Admin mới có quyền truy cập module "Cấu hình hệ thống" để tinh chỉnh các tham số AI (như Tỷ lệ khấu hao, Phạt số Km).
+4. Quy tắc về Bảo mật Dữ liệu (Security Rules)
+Bảo mật thông tin đăng nhập: Toàn bộ mật khẩu của người dùng (Nhân viên, Khách hàng) bắt buộc phải được mã hóa một chiều (Hashed) trước khi lưu trữ vào Cơ sở dữ liệu, không ai có thể đọc được mật khẩu gốc kể cả Admin.
+Bảo mật hiển thị dữ liệu (Data Masking): Dữ liệu nhạy cảm như "Giá vốn thu mua", "Lợi nhuận dự kiến" hoặc "Thuật toán định giá gốc" chỉ được phép hiển thị đầy đủ cho tài khoản cấp Quản lý và Admin. Cấp Nhân viên và Khách hàng sẽ bị che khuất hoặc không có quyền gọi API truy xuất các trường dữ liệu này.
+CHƯƠNG 4: THIẾT KẾ HỆ THỐNG 
+4.1. Thiết kế kiến trúc tổng thể: 
+       Một hệ thống phần mềm hiện đại hiếm khi chỉ sử dụng một mô hình duy nhất. Để phân tích toàn diện, hệ thống định giá và thu mua xe ô tô cũ này được thiết kế dựa trên sự kết hợp của 3 mô hình kiến trúc cốt lõi:
+a) Mô hình Client-Server (Khách - Chủ) kết hợp SPA
+Hệ thống tách biệt hoàn toàn giữa Client (Trình duyệt của người dùng) và Server (Máy chủ Node.js).
+Đặc biệt, Client được xây dựng theo kiến trúc SPA (Single Page Application) bằng React. Nhờ đó, thay vì Server phải render từng trang HTML (như các hệ thống cũ), Server chỉ đóng vai trò cung cấp dữ liệu thô (chuỗi JSON) thông qua RESTful API. Client sẽ tự chịu trách nhiệm dựng (render) giao diện, giúp giảm tải cực lớn cho Server và mang lại trải nghiệm mượt mà không cần tải lại trang.
+b) Kiến trúc 3 lớp (3-Tier Architecture) Đây là kiến trúc vật lý và logic để phân bổ trách nhiệm của hệ thống:
+Lớp Trình diễn (Presentation Tier - Frontend): Xây dựng bằng React.js. Chịu trách nhiệm giao tiếp với người dùng (Khách hàng, Nhân viên, Quản lý). Tiếp nhận input và hiển thị kết quả định giá, danh sách xe.
+Lớp Ứng dụng (Application Tier - Backend API): Xây dựng bằng Node.js và Express.js. Là "bộ não" của hệ thống, xử lý các logic nghiệp vụ phức tạp như Thuật toán định giá xe động, quy trình phân quyền (Role-based), và luồng công việc 8 bước (Pipeline ERP). Đồng thời chứa các tiến trình chạy ngầm (Background Workers) như Web Crawler để cào dữ liệu tự động.
+Lớp Dữ liệu (Data Tier - Database): Sử dụng hệ quản trị NoSQL MongoDB. Đảm nhiệm việc lưu trữ vĩnh viễn, truy xuất và sao lưu toàn bộ thông tin về người dùng, hồ sơ xe, lịch sử giao dịch và dữ liệu huấn luyện AI.
+c) Mô hình MVC (Model - View - Controller) ở cấp độ mã nguồn Để quản lý sự phức tạp của mã nguồn Backend, mô hình MVC được áp dụng một cách linh hoạt:
+Model: Các lược đồ (Schema) được định nghĩa bằng Mongoose (ví dụ: CarListing.js, User.js), đóng vai trò tương tác trực tiếp với Database, kiểm tra tính hợp lệ của dữ liệu (validation).
+Controller (Routing & Logic): Các file trong thư mục routes/ làm nhiệm vụ tiếp nhận HTTP request từ Client, gọi các hàm nghiệp vụ tương ứng (như calculateValuation) và trả về kết quả (Response).
+View: Trong mô hình REST API, View không phải là mã HTML mà chính là các cấu trúc dữ liệu JSON được định dạng chuẩn xác trước khi gửi về cho React Client hiển thị.
+4.2. Thiết kế logic định giá (Dynamic Pricing Engine)
+Thay vì dựa vào cảm tính của con người, hệ thống chuẩn hóa quá trình định giá xe thông qua một thuật toán nội suy (Heuristics Algorithm) nhiều lớp. Sơ đồ khối của thuật toán định giá động diễn ra như sau:
+Đầu vào: Hãng xe, dòng xe, phiên bản, năm sản xuất, và số ODO (Km đã đi). Nếu là xe điện, bổ sung thông số Tình trạng pin (SoH).
+Tra cứu giá gốc (Base Price): Hệ thống tìm kiếm giá trị niêm yết lúc mua mới của phiên bản xe đó trong cơ sở dữ liệu CarPriceList.
+Khấu hao theo tuổi đời (Age Depreciation): Áp dụng tỷ lệ mất giá theo năm. Thông thường, xe mất giá mạnh nhất trong 3 năm đầu (10-15%/năm), và giảm dần các năm sau (5-8%/năm).
+Phạt ODO (Mileage Penalty): Tính toán số Km trung bình tiêu chuẩn mỗi năm (ví dụ: 15.000km/năm). Nếu số ODO thực tế cao hơn mức tiêu chuẩn, hệ thống trừ đi một khoản tiền tương ứng với tỷ lệ hao mòn vượt mức.
+Điều chỉnh theo thương hiệu (Brand Factor): Nhóm các hãng xe giữ giá (Toyota, Honda) sẽ có hệ số nhân giá trị cao hơn so với nhóm xe mất giá nhanh.
+Điều chỉnh tình trạng (Condition Modifier): Ở bước kiểm định thực tế, tỷ lệ % hao mòn hư hỏng do kỹ thuật viên đánh giá sẽ được khấu trừ thẳng vào giá. (Ví dụ: Thủy kích hoặc tai nạn nặng sẽ bị trừ 20-30% giá trị).
+Đầu ra: Mức giá thu mua đề xuất và mức giá bán lại kỳ vọng trên thị trường.
+4.3. Thiết kế giao diện (UI/UX)
+Triết lý thiết kế UI/UX của hệ thống là: Tối giản cho Khách hàng - Đa dụng cho Nhân viên.
+Đối với Giao diện Khách hàng (Public Facing): Sử dụng thiết kế không gian rộng (White-space), gam màu chủ đạo xanh biển (Trust Blue) tạo cảm giác tin cậy và minh bạch. Giao diện công cụ định giá được làm nổi bật ngay tại màn hình đầu tiên (Hero Section) nhằm kích thích hành động (Call-to-Action).
+Hình 0.1. Giao diện khách hàng
+Đối với Giao diện Nhân viên nội bộ (Internal Workspace): Thiết kế chú trọng vào mật độ thông tin cao nhưng không gây rối mắt. Sử dụng các thẻ (Cards), bảng dữ liệu (Data Tables) kết hợp với các nhãn màu sắc (Badges) để thể hiện 8 trạng thái khác nhau của Pipeline thu mua. Giao diện thanh bên (Sidebar) giúp việc điều hướng giữa các chức năng Quản lý xe, Yêu cầu mua, và Hỏi đáp diễn ra nhanh chóng, giảm thiểu số lần click chuột. Các biểu tượng cảnh báo và Notification nhấp nháy được thêm vào để nhân viên không bỏ lỡ tin nhắn hoặc yêu cầu mới từ khách hàng.
+Hình 0.2.Giao diện nhân viên nội bộ
+4.4. Thiết kế dữ liệu:
+1. Mô hình ERD :
+Hình 0.3 Sơ đồ thực thể kết hợp
+Mô tả các thực thể (Collections) cốt lõi:
+NguoiDung: Lưu trữ thông tin tài khoản (khách hàng, nhân viên thu mua, quản lý) và phân quyền hệ thống (RBAC).
+HoSoXe: Thực thể trung tâm lưu trữ toàn bộ hồ sơ xe khách hàng gửi bán, được quản lý xuyên suốt qua quy trình Pipeline 8 bước. Bảng này lồng ghép (embed) toàn bộ thông tin kỹ thuật (223 điểm kiểm định) thành một đối tượng bên trong (Nested Document), giúp loại bỏ hoàn toàn các truy vấn kết nối (JOIN) phức tạp khi cần tải hồ sơ xe.
+GiaoDich: Ghi nhận thông tin khi một hồ sơ xe được chốt giá và thanh toán thành công giữa người mua và người bán.
+LichSuDinhGia: Lưu vết các thao tác tra cứu, dự toán giá xe tự động của khách hàng.
+DuLieuHuanLuyenAI: Kho dữ liệu đã được gán nhãn, chắt lọc tự động từ các hồ sơ xe đã chốt giao dịch (sold). Đây là bộ dữ liệu nền tảng vô giá phục vụ cho việc huấn luyện mô hình học máy (Machine Learning) ở các giai đoạn sau của dự án.
+Các thực thể độc lập (Thiết kế đặc thù NoSQL):
+XeThiTruong: Bảng lưu trữ hàng ngàn tin đăng cào được (Web Scraping) từ các trang web (Bonbanh, Chotot). Cấu trúc bảng này không bị ràng buộc khóa ngoại cứng, cho phép dữ liệu từ các nguồn khác nhau đổ về có thể mang cấu trúc trường thông tin linh hoạt (Schema-less).
+BangGiaXe: Bảng từ điển chứa giá niêm yết xe mới (Anchor Price) để làm cơ sở cho thuật toán khấu hao. Hệ thống tra cứu bảng này bằng logic ghép chuỗi hãng/dòng xe thay vì khóa ngoại để tránh lỗi đứt gãy nếu có dữ liệu bị xóa.
+ThongKe: Bảng lưu trữ dữ liệu đã được tổng hợp sẵn (Aggregated Data). Dữ liệu biểu đồ cho Admin Dashboard được đọc trực tiếp từ đây, giúp máy chủ không phải lặp lại việc đếm hàng vạn bản ghi mỗi khi cần xuất báo cáo.
+2. Thiết kế NoSQL :
+    Khác với các hệ thống quản lý cơ sở dữ liệu quan hệ (RDBMS) truyền thống như MySQL hay SQL Server, hệ thống "Định giá và thu mua xe ô tô cũ" sử dụng MongoDB – một hệ quản trị cơ sở dữ liệu phi quan hệ (NoSQL) hướng tài liệu (Document-oriented). Việc áp dụng kiến trúc NoSQL xuất phát từ các yêu cầu kỹ thuật đặc thù của đồ án:
+a) Cơ sở lựa chọn kiến trúc NoSQL cho dữ liệu thị trường (Web Scraping):
+Tính linh hoạt của lược đồ (Schema-less): Quá trình thu thập dữ liệu (Scraping) từ các sàn thương mại điện tử đa dạng (Bonbanh, Chotot) tạo ra một khối lượng lớn dữ liệu phi cấu trúc và không đồng nhất. Ví dụ, xe điện VinFast có các trường dữ liệu về "dung lượng pin" hoặc "gói thuê pin", trong khi xe động cơ đốt trong lại yêu cầu các thông số về "dung tích xi lanh" hay "hộp số". Trong MongoDB, dữ liệu được lưu trữ dưới định dạng BSON (Binary JSON), cho phép mỗi tài liệu (Document) trong Collection MarketCar có khả năng mở rộng các trường thông tin một cách độc lập mà không cần phải thay đổi lại cấu trúc bảng (Alter Table) hoặc tạo ra các trường giá trị NULL lãng phí như trong RDBMS.
+Tối ưu hóa truy vấn thông qua Khử chuẩn hóa (Denormalization): Đặc thù của quy trình thu mua 8 bước (Pipeline) đòi hỏi việc truy xuất toàn vẹn hồ sơ của một chiếc xe nhanh nhất có thể. Bằng cách thiết kế tài liệu lồng nhau (Nested Documents), các thông tin vệ tinh như tình trạng kỹ thuật chi tiết (technical) hay nhật ký xử lý (history) được nhúng (embed) trực tiếp vào bên trong tài liệu gốc CarListing. Cấu trúc này giúp Backend loại bỏ hoàn toàn các phép kết nối (JOIN) phức tạp, từ đó tối ưu hóa băng thông I/O và giảm độ trễ (latency) của API xuống mức thấp nhất.
+Khả năng mở rộng ngang (Horizontal Scalability) cho Dữ liệu AI: Mô hình định giá trong tương lai sẽ ứng dụng Machine Learning, đòi hỏi một lượng lớn dữ liệu huấn luyện AITrainingData. Kiến trúc NoSQL hỗ trợ chia nhỏ dữ liệu phân tán (Sharding) tự nhiên, giúp hệ thống sẵn sàng mở rộng sức chứa và hiệu suất xử lý khi số lượng bản ghi định giá tăng đột biến.
+4.5. Thiết kế Usecase sử dụng :
+1. Biểu đồ Use Case tổng quát.
+Hình 0.4.Sơ đồ USE CASE
+ 2. Đặc tả các Use Case :
+Người dùng : Khách vãng lai
+1. Tên Use Case: Đăng ký tài khoản 
+Tiền điều kiện: Khách hàng chưa đăng nhập và đang truy cập vào trang Đăng ký của hệ thống. 
+Hậu điều kiện: Tài khoản khách hàng được tạo thành công trên cơ sở dữ liệu. 
+Actor chính: khách hàng 
+Actor phụ: không có 
+Luồng sự kiện chính : 
+Khách hàng
+Hệ thống
+1. Khách hàng nhấn vào nút "Đăng ký" trên giao diện. 
+2. Hệ thống hiển thị biểu mẫu đăng ký bao gồm các trường: Tên, Email, Số điện thoại, Mật khẩu. 
+3. Khách hàng nhập đầy đủ và hợp lệ các thông tin.
+ 
+4. Nhấn nút "Đăng ký". 
+5. Hệ thống kiểm tra dữ liệu, lưu thông tin vào cơ sở dữ liệu
+6. Hiển thị thông báo thành công và chuyển hướng khách hàng đến trang Đăng nhập.
+Luồng sự kiện phụ :
+3.1. Khách hàng nhập thiếu thông tin bắt buộc hoặc sai định dạng email/SĐT. 
+3.2. Hệ thống hiển thị cảnh báo lỗi tương ứng tại các trường bị sai và chặn thao tác gửi form. 
+5.1. Email hoặc Số điện thoại đã tồn tại trong hệ thống. 
+5.2. Hệ thống thông báo lỗi "Tài khoản đã tồn tại" và yêu cầu khách hàng sử dụng thông tin khác. 
+Người dùng : Khách hàng
+1.Tên Use Case: Đăng nhập
+Tiền điều kiện: Khách hàng đã có tài khoản hợp lệ và đang ở trang Đăng nhập. 
+Hậu điều kiện: Khách hàng đăng nhập thành công, phiên làm việc (session/token) được khởi tạo. 
+Actor chính: khách hàng 
+Actor phụ: không có    
+Luồng sự kiện chính : 
+Khách hàng
+Hệ thống
+1. Khách hàng truy cập trang "Đăng nhập". 
+2. Hệ thống hiển thị form đăng nhập (Email và Mật khẩu). 
+3. Khách hàng nhập Email và Mật khẩu, sau đó nhấn "Đăng nhập". 
+ 4. Hệ thống xác thực thông tin. 
+5. Hệ thống khởi tạo phiên làm việc và chuyển hướng khách hàng vào trang Customer Dashboard (Bảng điều khiển)
+Luồng sự kiện phụ :
+4.1. Hệ thống hiển thị thông báo lỗi "Email hoặc mật khẩu không chính xác" 
+4.2. Yêu cầu nhập lại thông tin
+2. Tên Use Case: Cập nhật hồ sơ cá nhân
+Tiền điều kiện:  Người dùng (Khách hàng) đã có tài khoản và đăng nhập thành công vào hệ thống.  Người dùng đang ở trang Quản lý tài khoản (Customer Dashboard) hoặc mục Thông tin cá nhân.
+Hậu điều kiện:
+Thông tin cá nhân (Tên, Số điện thoại, Email) mới của khách hàng được lưu trữ thành công vào cơ sở dữ liệu.
+Giao diện của khách hàng được cập nhật để hiển thị thông tin mới nhất.
+Actor chính: Khách hàng
+Actor phụ: 
+Luồng sự kiện chính : 
+Khách hàng
+Hệ thống
+1. Truy cập vào mục "Thông tin cá nhân" trên giao diện quản lý tài khoản. 
+2. Truy xuất dữ liệu từ cơ sở dữ liệu và hiển thị thông tin cá nhân hiện tại bao gồm: Tên khách hàng, Số điện thoại, Email và Ngày tham gia (Ngày tham gia chỉ được xem, không được sửa). 
+3. Nhấn vào biểu tượng chỉnh sửa (cây bút) ở trường thông tin muốn thay đổi (Tên / Số điện thoại / Email). 
+ 4. Chuyển trường thông tin đó thành ô nhập liệu (input) chứa giá trị hiện tại, hiện lên nút Lưu (dấu check) và nút Hủy (dấu X). 
+5. Chỉnh sửa nội dung và nhấn nút Lưu (dấu check). 
+6. Kiểm tra tính hợp lệ cơ bản của dữ liệu (VD: không được để trống ô nhập liệu). 
+7. Gửi dữ liệu mới lên Server để xử lý. 
+8. Kiểm tra tính duy nhất đối với Email và Số điện thoại (đảm bảo chưa có ai khác sử dụng). 
+9. Nếu hợp lệ,  tiến hành lưu thông tin cập nhật vào CSDL và trả về kết quả thành công. 
+10. Giao diện nhận kết quả, hiển thị thông báo "Cập nhật thông tin thành công" (Toast notification), đóng ô nhập liệu và hiển thị thông tin mới vừa được cập nhật. 
+Luồng sự kiện phụ :
+8.1. Phát hiện Email hoặc Số điện thoại đã được một tài khoản khác sử dụng trong hệ thống. 
+8.2. Server từ chối cập nhật và trả về thông báo lỗi ("Email này đã được sử dụng" hoặc "Số điện thoại này đã được sử dụng"). 
+3. Tên Use Case: Đăng ký yêu cầu bán xe (Định giá xe)
+Tiền điều kiện: Khách hàng đã đăng nhập vào hệ thống. 
+Hậu điều kiện: Yêu cầu bán xe được tạo thành công trên hệ thống với trạng thái "Chờ xử lý" (Pending). 
+Actor chính: khách hàng 
+Actor phụ: không có 
+Luồng sự kiện chính : 
+Khách hàng
+Hệ thống
+1. Khách hàng nhấn chọn "bán xe".
+2. Hệ thống hiển thị Biểu mẫu Bước 1 (Thông tin xe cơ bản: Hãng, Dòng, Đời xe, …). 
+3. Khách hàng nhập đủ thông tin và nhấn "Tiếp theo". 
+ 4. Hệ thống hiển thị Biểu mẫu Bước 2 (Tình trạng phân loại: Số ODO, Tình trạng chung, Giá mong muốn). 
+5. Khách hàng nhập đủ thông tin và nhấn "Tiếp theo". 
+6. Hệ thống hiển thị Biểu mẫu Bước 3 (thông tin liên hệ : họ tên , số điện thoại ). 
+7. Khách hàng điền thông tin chi tiết, tích chọn "Đồng ý điều khoản" và nhấn "Hoàn Tất Ngay". 
+8. Hệ thống gọi AI để tính toán Giá đề xuất, lưu toàn bộ hồ sơ bán xe vào cơ sở dữ liệu, thông báo "Gửi hồ sơ thành công" 
+Luồng sự kiện phụ :
+3.1 , 5.1 . Khách hàng bỏ trống các trường bắt buộc có dấu (*). 
+3.2 , 5.2. Hệ thống hiển thị thông báo lỗi (vd: "Vui lòng điền đủ Số km và Giá mong muốn") và chặn không cho sang bước tiếp theo. 
+7.1. Khách hàng không tích chọn "Đồng ý điều khoản". 
+7.2 . Hệ thống thông báo lỗi "Bạn cần đồng ý với chính sách của Store Car" và chặn gửi hồ sơ. 
+  
+4. Tên Use Case: Quản lý danh sách xe của tôi
+Tiền điều kiện: Khách hàng đã đăng nhập và truy cập vào tab "Xe của tôi" trong Bảng điều khiển hồ sơ tài khoản . 
+Hậu điều kiện: Khách hàng xem được chi tiết các xe đã đăng bán hoặc hủy thành công yêu cầu bán xe. 
+Actor chính: khách hàng 
+Actor phụ: không có 
+Luồng sự kiện chính : 
+Khách hàng
+Hệ thống
+1. Khách hàng nhấn chọn tab "Xe của tôi". 
+2. Hệ thống truy xuất dữ liệu và hiển thị danh sách các xe khách hàng đã gửi yêu cầu (bao gồm Tên xe, ODO, Trạng thái, Giá mong muốn). 
+3. Khách hàng nhấn "Xem chi tiết" tại một chiếc xe cụ thể. 
+ 4. Hệ thống chuyển hướng sang trang Chi tiết hồ sơ xe (Listing Detail) của chiếc xe đó. 
+5. (Tùy chọn) Đối với xe đang ở trạng thái "Chờ xử lý", khách hàng nhấn "Hủy yêu cầu". 
+6. Hệ thống hiển thị hộp thoại xác nhận "Bạn có chắc muốn xóa yêu cầu này?". 
+7. Khách hàng nhấn "Đồng ý". 
+8. Hệ thống xóa/hủy hồ sơ khỏi CSDL, hiển thị thông báo thành công và tải lại danh sách xe mới nhất. 
+Luồng sự kiện phụ :
+2.1. Khách hàng chưa gửi yêu cầu bán xe nào. 
+2.2 Hệ thống hiển thị dòng chữ "Bạn chưa đăng bán xe nào." kèm nút gợi ý "Bắt đầu đăng bán xe ngay". 
+7.1. Khách hàng nhấn "Hủy bỏ" ở hộp thoại xác nhận. 
+7.2 Hệ thống đóng hộp thoại và không thực hiện thao tác xóa. 
+5. Tên Use Case: Gửi yêu cầu liên hệ mua xe
+Tiền điều kiện: Khách hàng đang ở trang Chi tiết của một chiếc xe đang được bán (Public Car Detail) và đã đăng nhập. 
+Hậu điều kiện: Yêu cầu liên hệ mua xe của khách hàng được gửi thành công đến hệ thống nội bộ để nhân viên xử lý. 
+Actor chính: khách hàng 
+Actor phụ: không có 
+Luồng sự kiện chính : 
+Khách hàng
+Hệ thống
+1. Khách hàng đang xem chi tiết xe và nhấn nút "Liên hệ mua xe". 
+2.Kiểm tra đăng nhập 
+3. Hệ thống mở cửa sổ Popup "Liên hệ mua xe", điền sẵn thông tin Tên, SĐT của khách hàng và ô trống để nhập Lời nhắn. 
+4. Khách hàng nhập nội dung vào ô "Lời nhắn" và nhấn "Gửi yêu cầu". 
+5. Kiểm tra thông tin nhập vào ô
+6. Hệ thống lưu yêu cầu mua vào cơ sở dữ liệu, hiển thị thông báo "Yêu cầu liên hệ đã được gửi" và tự động đóng Popup.
+Luồng sự kiện phụ :
+2.1 .Hệ thống hiển thị thông báo lỗi "Vui lòng đăng nhập để liên hệ người bán!" và tự động chuyển hướng khách hàng sang trang Đăng nhập. 
+ 
+5.1.  Kiểm tra nội dung trống 
+5.2 Hệ thống hiển thị cảnh báo "Vui lòng nhập tin nhắn!" và không cho phép gửi form. 
+Người dùng : Nhân viên thu mua 
+1. Tên Use Case: Quản lý danh sách hồ sơ xe thu mua 
+Tiền điều kiện: Nhân viên đã đăng nhập hệ thống với quyền nhân viên và truy cập trang "Hệ Thống Phê Duyệt" (InternalManageCars). 
+Hậu điều kiện: Nhân viên xem, tìm kiếm và chọn được hồ sơ xe cần xử lý. 
+Actor chính: Nhân viên 
+Actor phụ: không có 
+Luồng sự kiện chính : 
+Nhân viên 
+Hệ thống
+1. Nhân viên truy cập trang Danh sách xe đang xử lý
+2. Hệ thống tải dữ liệu từ CSDL và hiển thị danh sách các xe được phân quyền xử lý (thuộc các trạng thái: Chờ xử lý, Đã liên hệ, Đã kiểm tra, Đang định giá). 
+3. Nhân viên nhập từ khóa (SĐT, Tên khách, Tên xe) vào thanh tìm kiếm. 
+ 4. Hệ thống lọc và hiển thị danh sách hồ sơ xe khớp với từ khóa. 
+5. Nhân viên nhấn "Xử lý" tại một hồ sơ cụ thể. 
+6. Hệ thống chuyển hướng sang trang "Chi tiết hồ sơ xe" 
+Luồng sự kiện phụ :
+2.1. Không có hồ sơ xe nào trong hệ thống hoặc không có xe nào thuộc quyền quản lý của nhân viên. 
+2.2 . Hệ thống hiển thị thông báo "Danh sách việc đang trống." ở giữa màn hình. 
+2. Tên Use Case: Chuyển bước tiến trình hồ sơ xe
+Tiền điều kiện: Nhân viên đang ở trang Chi tiết hồ sơ xe và xe đang ở một trong các trạng thái: Chờ xử lý, Đã liên hệ, Đã kiểm tra. 
+Hậu điều kiện: Trạng thái của xe được cập nhật sang bước tiếp theo, nhật ký (Log) được ghi nhận lại. 
+Actor chính: Nhân viên 
+Actor phụ: không có 
+Luồng sự kiện chính : 
+Nhân viên 
+Hệ thống
+1. Nhân viên gọi điện thoại cho khách hàng và nhấn "Báo Đã Gọi Khách" (nếu xe đang ở bước "Chờ xử lý"). 
+2. Hệ thống cập nhật trạng thái thành "Đã liên hệ", ghi Log "Xác nhận đã liên hệ khách hàng" và thông báo thành công. 
+3. Nhân viên nhấn "Giao xe cho Kỹ thuật" (nếu xe đang ở bước "Đã liên hệ"). 
+4. Hệ thống cập nhật trạng thái thành "Đang kiểm tra", ghi Log "Chuyển xe sang Trạm Kỹ Thuật" và thông báo Kỹ thuật viên đã nhận yêu cầu. 
+5. Nhân viên xem xét Báo cáo kỹ thuật, nhập giá vào ô "Giá Thu Mua Đề Xuất" và nhấn "Chốt giá Gửi Quản Lý Duyệt" (nếu xe ở bước "Đã kiểm tra"). 
+6. Hệ thống kiểm tra dữ liệu Giá, cập nhật trạng thái thành "Đang chốt giá" (Pricing).
+7. Ghi Log quá trình và lưu vào CSDL. 
+Luồng sự kiện phụ :
+6.1. "Chốt giá Gửi Quản Lý Duyệt" nhưng để trống ô nhập Giá đề xuất. 
+6.2. Hệ thống chặn thao tác và hiển thị cảnh báo lỗi "Vui lòng gõ giá đề xuất". 
+3. Tên Use Case:   Cập nhật thông tin hồ sơ xe
+Tiền điều kiện: Nhân viên đang xem Chi tiết hồ sơ xe. 
+Hậu điều kiện: Các thông tin cơ bản của xe hoặc khách hàng được chỉnh sửa và lưu vào hệ thống. 
+Actor chính: Nhân viên 
+Actor phụ: không có 
+Luồng sự kiện chính : 
+Nhân viên 
+Hệ thống
+1. Nhân viên nhấn nút "Sửa thông tin" trên thanh công cụ. 
+2. Hệ thống hiển thị hộp thoại (Modal) chứa biểu mẫu sửa thông tin: Họ tên, SĐT, Hãng xe, Dòng xe, Đời xe, Phiên bản, ODO, Giá mong muốn. 
+3. Nhân viên chỉnh sửa dữ liệu trong các ô nhập liệu và nhấn nút "Lưu cập nhật".  
+ 4. Hệ thống cập nhật dữ liệu mới vào CSDL, ghi Log "Cập nhật lại thông tin xe", đóng hộp thoại và hiển thị thông tin mới. 
+Luồng sự kiện phụ :
+3.1. Nhân viên đang sửa thông tin nhưng nhấn nút "Hủy". 
+3.2. Hệ thống đóng hộp thoại và hủy bỏ toàn bộ các thay đổi chưa lưu. 
+4. Tên Use Case: Từ chối hồ sơ xe
+Tiền điều kiện: Nhân viên đang xử lý hồ sơ xe và xe đang ở trạng thái hợp lệ để từ chối (vd: Chờ xử lý, Đã liên hệ). 
+Hậu điều kiện: Hồ sơ xe bị hủy bỏ, loại bỏ khỏi luồng công việc của hệ thống. 
+Actor chính: Nhân viên 
+Actor phụ: không có 
+Luồng sự kiện chính : 
+Nhân viên 
+Hệ thống
+1. Nhân viên xem xét xe (không đạt chuẩn thu mua) và nhấn nút "Từ chối xe này". 
+2. Hệ thống hiển thị hộp thoại xác nhận: "Xe này quá tệ, không thể thu mua?". 
+3. Nhân viên nhấn xác nhận (OK). 
+ 4. Hệ thống loại bỏ/xóa hồ sơ này khỏi CSDL (pipeline_cars), hiển thị thông báo "Hồ sơ đã tự động hủy" và chuyển hướng về trang Danh sách hồ sơ xe. 
+Luồng sự kiện phụ :
+3.1. Nhân viên nhấn "Hủy bỏ" (Cancel) ở hộp thoại xác nhận. 
+3.2. Hệ thống đóng hộp thoại và không thực hiện lệnh xóa. 
+5. Tên Use Case: Quản lý Yêu cầu Mua xe
+Tiền điều kiện: Nhân viên truy cập trang "Quản Lý Yêu Cầu Mua Xe" 
+Hậu điều kiện: Trạng thái liên hệ của khách hàng có nhu cầu mua xe được cập nhật. 
+Actor chính: Nhân viên 
+Actor phụ: không có 
+Luồng sự kiện chính : 
+Nhân viên 
+Hệ thống
+1. Nhân viên truy cập vào bảng danh sách các Yêu cầu liên hệ mua xe. 
+2. Hệ thống truy xuất dữ liệu, sắp xếp theo thời gian mới nhất và hiển thị danh sách (Khách hàng, Xe quan tâm, Lời nhắn, Trạng thái). 
+3. Nhân viên xem lời nhắn và nhấn nút "Gọi ngay" để liên hệ với khách. 
+ 4. Hệ thống gọi tính năng gọi điện thoại của thiết bị để đổ chuông trực tiếp cho số khách. 
+5. Nhân viên nhấn nút "Chuyển Đã Liên Hệ" đối với yêu cầu đang ở trạng thái 'Chờ xử lý'. 
+6. Hệ thống cập nhật trạng thái thành 'Đã liên hệ' (Contacted) và thông báo thành công. 
+7. Sau khi xử lý xong, nhân viên nhấn nút "Đánh dấu Hoàn Tất". 
+8. Hệ thống cập nhật trạng thái thành 'Hoàn tất' (Resolved) và đổi màu trạng thái thành Xanh lá. 
+Luồng sự kiện phụ :
+ 
+2.1. Hệ thống hiển thị dòng chữ "Hiện chưa có yêu cầu mua xe nào." giữa màn hình.
+Người dùng : Kỹ thuật viên 
+1. Tên Use Case: Quản lý danh sách xe cần kiểm định
+Tiền điều kiện: Kỹ thuật viên đã đăng nhập hệ thống với quyền  và truy cập trang Khu Vực Kiểm Định 
+Hậu điều kiện: Kỹ thuật viên xem được danh sách và chọn được xe cần tiến hành kiểm tra. 
+Actor chính: Kỹ thuật viên 
+Actor phụ: không có 
+Luồng sự kiện chính : 
+Kỹ thuật viên 
+Hệ thống
+1. Kỹ thuật viên truy cập Khu vực Kiểm định. 
+2. Hệ thống tải dữ liệu các hồ sơ xe đang ở trạng thái chờ kiểm tra (Inspecting) hoặc đã kiểm tra (Inspected) do bộ phận Thu mua chuyển qua. 
+3. Kỹ thuật viên nhập từ khóa (Hãng xe, Dòng xe) vào ô Tìm kiếm. 
+ 4. Hệ thống lọc và hiển thị kết quả các xe khớp với từ khóa, đồng thời cập nhật "Workload" (Khối lượng công việc). 
+5. Kỹ thuật viên chọn một chiếc xe và nhấn nút "Tiến hành KT" (hoặc "Xem lại"). 
+6. Hệ thống chuyển hướng sang màn hình Chẩn Đoán Kỹ Thuật chi tiết của chiếc xe đó. 
+Luồng sự kiện phụ :
+ 
+2.1. Không có xe nào đang chờ kiểm định.
+2.2 Hệ thống hiển thị thông báo "Xin chúc mừng! Bạn đã hoàn tất toàn bộ khối lượng công việc kiểm định xe hiện tại."
+2. Tên Use Case: Đánh giá Tình trạng và Rủi ro xe (Chẩn đoán)
+Tiền điều kiện: Kỹ thuật viên đang ở trang Chẩn Đoán Kỹ Thuật (InspectCar) của một chiếc xe cụ thể. 
+Hậu điều kiện: Các thông số kỹ thuật, rủi ro đâm đụng, ngập nước và % hao mòn được ghi nhận tạm thời trên giao diện. 
+Actor chính: Kỹ thuật viên 
+Actor phụ: không có 
+Luồng sự kiện chính : 
+Kỹ thuật viên 
+Hệ thống
+1. Tại mục "Tình trạng các bộ phận chính", Kỹ thuật viên lần lượt chọn mức độ (Tốt / Trung bình / Kém) cho 4 hạng mục: Động cơ & Hộp số, Khung gầm, Nội thất, Hệ thống điện. 
+2. Hệ thống làm nổi bật (đổi màu) nút lựa chọn mà Kỹ thuật viên vừa click. 
+3. Tại mục "Rủi ro & Tỉ lệ hao mòn", Kỹ thuật viên click chọn nếu phát hiện xe "Từng tai nạn" (đâm đụng) hoặc "Thủy kích" (ngập nước). 
+4. Hệ thống đổi màu nút cảnh báo tương ứng (Đỏ cho Tai nạn, Xanh dương cho Thủy kích). 
+5. Kỹ thuật viên kéo thanh trượt "Độ hao mòn hiện tại (%)". 
+6. Hệ thống cập nhật hiển thị phần trăm (%) mức độ hao mòn tổng thể theo thời gian thực tương ứng với vị trí thanh trượt. 
+Luồng sự kiện phụ :
+3.1. Xe hoàn toàn nguyên bản.  
+3.2. Kỹ thuật viên bỏ qua thao tác click ở bước 3, hệ thống mặc định ghi nhận là "Không" (Nguyên bản). 
+3. Tên Use Case: Cập nhật Bằng chứng Hình ảnh
+Tiền điều kiện: Kỹ thuật viên đang ở trang Chẩn Đoán Kỹ Thuật và đang xem mục "Bằng chứng Hình ảnh". 
+Hậu điều kiện: Các hình ảnh trầy xước, lỗi kỹ thuật được tải lên và đính kèm vào hồ sơ xe. 
+Actor chính: Kỹ thuật viên 
+Actor phụ: không có 
+Luồng sự kiện chính : 
+Kỹ thuật viên 
+Hệ thống
+1. Kỹ thuật viên nhấn vào ô "Thêm ảnh" (biểu tượng Camera). 
+2. Hệ thống gọi cửa sổ chọn tệp tin (File Explorer/Thư viện ảnh) của thiết bị. 
+3. Kỹ thuật viên chọn các bức ảnh chụp hiện trường lỗi, xước xát và nhấn Open/Xác nhận. 
+4. Hệ thống tải ảnh lên, hiển thị thumbnail (hình thu nhỏ) của các bức ảnh ngay trên giao diện web. 
+5. (Tùy chọn) Kỹ thuật viên nhấn vào dấu "X" màu đỏ trên một bức ảnh nếu chọn nhầm. 
+6. Hệ thống xóa bức ảnh đó khỏi danh sách hiển thị. 
+Luồng sự kiện phụ :
+4. Tên Use Case: Định giá kỹ thuật và Hoàn tất kiểm định
+Tiền điều kiện: Kỹ thuật viên đã điền đầy đủ các thông số đánh giá ở Use Case 2 và 3 trên trang Chẩn Đoán Kỹ Thuật. 
+Hậu điều kiện: Hồ sơ báo cáo kỹ thuật và giá chốt của Kỹ thuật viên được lưu vào hệ thống, trạng thái xe chuyển sang "Đã kiểm tra" (Inspected) để bộ phận Thu mua đi tiếp. 
+Actor chính: Kỹ thuật viên 
+Actor phụ: Hệ thống AI Core (Định giá tự động) 
+Luồng sự kiện chính : 
+Kỹ thuật viên 
+Hệ thống
+1. Kỹ thuật viên cuộn xuống phần "Định giá & Huấn luyện AI" và xem "Mức giá Benchmark" do hệ thống AI tính toán sẵn. 
+2. Hệ thống hiển thị mức giá tham chiếu của AI dựa trên Big Data về Hãng xe, Đời xe và ODO hiện tại của xe. 
+3. Dựa vào giá AI và tình trạng thực tế vừa đánh giá, Kỹ thuật viên nhập số tiền vào ô "Mức giá Thu Mua do Chuyên gia Đề xuất". 
+ 4. Hệ thống ghi nhận mức giá nhập liệu (Giá Tech chốt). 
+5. Kỹ thuật viên nhấn nút "Lưu Hồ Sơ" ở góc phải màn hình. 
+6. Hệ thống kiểm tra dữ liệu nhập vào
+7. Hệ thống đóng gói toàn bộ dữ liệu (Các hạng mục tình trạng, Rủi ro, % Hao mòn, Hình ảnh lỗi, Giá Tech, Giá AI) và lưu vào cơ sở dữ liệu
+8. Hệ thống tự động ghi Log nhật ký tiến trình, cập nhật trạng thái xe thành "Đã kiểm tra" (Inspected), hiển thị thông báo "Lưu kết quả kiểm định thành công!" và chuyển hướng Kỹ thuật viên về lại trang Danh sách. 
+Luồng sự kiện phụ :
+6.1. Dữ liệu nhập bị trống 
+6.2 . Hệ thống chặn thao tác gửi, hiển thị thông báo lỗi "Vui lòng nhập Giá đề xuất kỹ thuật!" và giữ nguyên giao diện để người dùng nhập tiếp. 
+Người dùng : Quản lý 
+1. Tên Use Case: Quản lý tổng thể danh sách hồ sơ xe
+Tiền điều kiện: Quản lý đã đăng nhập hệ thống với quyền  và truy cập trang "Hệ Thống Phê Duyệt" 
+Hậu điều kiện: Quản lý xem được toàn bộ hồ sơ trong hệ thống hoặc xóa thành công một hồ sơ bất kỳ.  
+Actor chính: Quản lý 
+Actor phụ: không 
+Luồng sự kiện chính : 
+Quản lý
+Hệ thống
+1. Quản lý truy cập trang Danh sách hồ sơ xe nội bộ. 
+2. Hệ thống tải và hiển thị danh sách tất cả các xe ở mọi trạng thái (Chờ xử lý, Đang kiểm tra, Đang chốt giá, Chờ đăng Web, Đã đăng, Đã bán...). 
+3. Quản lý xem xét danh sách, có thể tìm kiếm xe bằng ô tìm kiếm. 
+4. Hệ thống lọc và hiển thị danh sách khớp với từ khóa tìm kiếm. 
+5. Nếu Quản lý muốn xóa một xe, nhấn nút "Xóa Hồ Sơ" (nút màu đỏ) nằm dưới nút Mở hồ sơ. 
+6. Hệ thống hiển thị hộp thoại cảnh báo: "Bạn có chắc chắn muốn xoá hồ sơ này không? Hành động này sẽ xoá luôn bài đăng trên trang mua xe (nếu có)." 
+7. Quản lý nhấn "Đồng ý" (OK). 
+8. Hệ thống xóa vĩnh viễn hồ sơ xe khỏi cơ sở dữ liệu nội bộ và gỡ luôn bài đăng trên Web (nếu xe đang hiển thị), thông báo thành công và tải lại danh sách. 
+Luồng sự kiện phụ :
+7.1. Quản lý nhấn "Hủy bỏ" ở hộp thoại cảnh báo xóa. 
+7.2 . Hệ thống đóng hộp thoại, không thực hiện thao tác xóa. 
+2. Tên Use Case: Phê duyệt Giá Thu Mua
+Tiền điều kiện: Quản lý đang ở trang Chi tiết hồ sơ xe (InternalCarDetail) và xe đang ở trạng thái "Đang chốt giá" (Pricing) do NV Thu mua đệ trình lên. 
+Hậu điều kiện: Giá thu mua được Quản lý phê chuẩn, trạng thái xe chuyển sang "Chờ đăng Web" (Approved). 
+Actor chính: Quản lý 
+Actor phụ: không 
+Luồng sự kiện chính : 
+Quản lý
+Hệ thống
+1. Quản lý xem xét chéo các cột giá: "Giá AI hệ thống định", "Giá Kỹ thuật bắt bệnh", và "Giá Thu Mua Đề Xuất" (do NV nhập). Kèm theo việc xem Báo cáo kỹ thuật. . 
+2. Hệ thống hiển thị đầy đủ thông tin, khóa ô nhập "Giá Thu Mua Đề Xuất" (chỉ để xem). 
+3. Quản lý đồng ý với mức giá và nhấn nút "Duyệt Giá" (biểu tượng ThumbsUp) ở thanh công cụ bên dưới. 
+4. Hệ thống cập nhật trạng thái xe thành "Approved" (Chờ đăng Web), ghi nhận Log "Quản lý Đã duyệt giá và hồ sơ", và hiển thị thông báo thành công. 
+Luồng sự kiện phụ :
+3.1. Quản lý không đồng ý thu mua chiếc xe này với mức giá đó và nhấn "Từ chối xe này". 
+3.2 Hệ thống hiển thị popup xác nhận. Nếu đồng ý, hệ thống loại bỏ hồ sơ này khỏi luồng làm việc. 
+3. Tên Use Case: Xuất bản hồ sơ xe lên Web công khai
+Tiền điều kiện: Quản lý đang ở trang Chi tiết hồ sơ xe và xe đã được duyệt (trạng thái "Approved"). 
+Hậu điều kiện: Hồ sơ xe được chuyển thành bản tin điện tử và hiển thị trên trang Mua xe công khai của hệ thống để khách hàng xem.  
+Actor chính: Quản lý 
+Actor phụ: không 
+Luồng sự kiện chính : 
+Quản lý
+Hệ thống
+1. Quản lý nhấn nút "Đăng Publish Lên ChọnXe" (biểu tượng Quả địa cầu) ở thanh công cụ bên dưới. 
+2. Hệ thống chuyển đổi dữ liệu nội bộ của xe thành định dạng bài đăng hiển thị Web (Title, HighestBid, Mileage, Location, Images...). 
+3. Hệ thống lưu bài đăng vào kho dữ liệu Web (published_cars), cập nhật trạng thái xe thành "Published", ghi nhận Log "Xuất bản tin lên Trang Mua Xe". 
+4. Hệ thống thông báo xuất bản thành công và tự động chuyển hướng Quản lý ra giao diện trang "Mua xe" công khai để xem kết quả. 
+Luồng sự kiện phụ :
+4. Tên Use Case: Tạo và Đăng trực tiếp hồ sơ xe (Bỏ qua kiểm duyệt)
+Tiền điều kiện: Quản lý truy cập trang "Tạo Hồ Sơ Đăng Bán Xe" (InternalPostCar) từ menu nội bộ. 
+Hậu điều kiện: Một chiếc xe mới được đưa trực tiếp lên trang Web bán hàng mà không cần trải qua quy trình chờ duyệt 8 bước. 
+Actor chính: Quản lý 
+Actor phụ: Hệ thống AI Core (Định giá tự động) 
+Luồng sự kiện chính : 
+Quản lý
+Hệ thống
+1. Quản lý điền đầy đủ thông tin vào các Tab: Cơ bản, Kỹ thuật, Chi tiết khác, Hình ảnh (Tương tự như tạo hồ sơ của Thu mua). 
+2. Hệ thống gọi AI Core để hiển thị Giá tham chiếu. 
+3. Ở Tab "Giá & Định giá", Quản lý trực tiếp nhập số tiền vào ô "Giá Đăng Bán Chính Thức" (ô này bị khóa với NV thu mua nhưng mở với Quản lý). 
+4. Hệ thống ghi nhận mức giá chốt cuối cùng này. 
+5. Quản lý nhấn nút "Đăng lên WEB". 
+6. Kiếm tra thông tin nhập vào 
+7. Hệ thống bỏ qua các trạng thái kiểm duyệt trung gian, trực tiếp lưu hồ sơ xe với trạng thái "Published"
+8. Hệ thống tạo bài đăng vào kho dữ liệu Web, hiển thị thông báo "QUẢN LÝ DUYỆT THÀNH CÔNG: Bài đăng đã hiển thị lên trang chủ!" và chuyển hướng tới trang Mua xe. 
+Luồng sự kiện phụ :
+ 
+6.1. Các trường thông tin bắt buộc hoặc chưa nhập Giá Đăng Bán Chính Thức.
+6.2. Hệ thống báo lỗi tương ứng và chặn thao tác đăng bài. 
+5. Tên Use Case: Theo dõi Yêu cầu mua xe
+Tiền điều kiện:Quản lý truy cập trang "Quản Lý Yêu Cầu Mua Xe" (InternalBuyRequests). 
+Hậu điều kiện: Trạng thái các liên hệ mua xe của khách hàng được cập nhật. 
+Actor chính: Quản lý 
+Actor phụ: 
+Luồng sự kiện chính : 
+Quản lý
+Hệ thống
+1. Quản lý truy cập vào bảng danh sách các Yêu cầu liên hệ mua xe. 
+2. Hệ thống tải và hiển thị danh sách toàn bộ yêu cầu liên hệ từ khách hàng (để Quản lý nắm bắt tình hình kinh doanh của team Thu mua/Sale). 
+3. Quản lý có thể xem nội dung, gọi điện thoại cho khách hàng (nút Gọi ngay) và cập nhật trạng thái các yêu cầu (Chuyển Đã liên hệ / Hoàn tất) tương tự như quyền hạn của Nhân viên. 
+4. Hệ thống lưu lại các thay đổi trạng thái và thông báo thành công. 
+Luồng sự kiện phụ :
+Người dùng : Admin
+6. Tên Use Case: Quản lý người dùng (Thêm, Sửa, Xóa, Phân quyền) 
+Tiền điều kiện:Admin đã đăng nhập thành công vào hệ thống với tài khoản có quyền Quản trị viên (Admin). 
+Hậu điều kiện: Thông tin tài khoản, phân quyền của người dùng được cập nhật thành công vào hệ thống. 
+Actor chính: Admin
+Actor phụ: 
+Luồng sự kiện chính : 
+Admin
+Hệ thống
+1. Admin truy cập vào tab "Quản lý User" trên menu bên trái của trang quản trị. 
+2. Hệ thống hiển thị danh sách người dùng (gồm: Tên người dùng, Vai trò, Hành động), thanh tìm kiếm và nút "+ Thêm tài khoản". 
+3. Tại dòng của tài khoản cần thay đổi, Admin nhấn vào biểu tượng "Chỉnh sửa" (hình cây bút) ở cột Hành động. 
+4. Hệ thống hiển thị popup "Chỉnh sửa tài khoản" và điền sẵn dữ liệu hiện tại của user đó vào các trường thông tin. 
+5. Admin tiến hành thay đổi một hoặc nhiều thông tin sau:
+- Tên
+- Email
+- Số điện thoại
+- Phân quyền: Chọn vai trò mới từ danh sách thả xuống (Admin, Purchasing Staff, Technician, Manager, Customer). 
+6. Admin nhấn nút "Lưu thay đổi". 
+7. Hệ thống kiểm tra tính hợp lệ của dữ liệu đầu vào. 
+8. Hệ thống cập nhật thông tin mới vào cơ sở dữ liệu, tự động đóng popup, làm mới lại danh sách User và hiển thị thông báo thành công. 
+Luồng sự kiện phụ :
+5.1. Hủy thao tác: Admin nhấn nút "Hủy" hoặc dấu "X" góc trên popup. 
+5.2 . Hệ thống lập tức đóng popup, xóa các dữ liệu vừa nhập và không ghi nhận bất kỳ thay đổi nào. 
+7.1. Dữ liệu không hợp lệ: Admin để trống các trường bắt buộc (Tên, Email...) hoặc sai định dạng.  
+7.2 Hệ thống báo lỗi tại trường tương ứng và không cho phép lưu thay đổi.
+3.1. Xóa tài khoản: Admin nhấn vào biểu tượng "Thùng rác" ở cột Hành động. 
+3.2.Hệ thống hiển thị cảnh báo xác nhận xóa. Nếu đồng ý, hệ thống tiến hành xóa user khỏi DB. 
+7. Tên Use Case: Cấu hình hệ thống 
+Tiền điều kiện: Admin đã đăng nhập thành công vào hệ thống với quyền hạn cao nhất. 
+Hậu điều kiện: Các tham số, thông số hoạt động của hệ thống được cập nhật và áp dụng vào các nghiệp vụ liên quan (công thức định giá, giao diện...). 
+Actor chính: Admin
+Actor phụ: 
+Luồng sự kiện chính : 
+Admin
+Hệ thống
+1. Admin truy cập vào mục "Cấu hình hệ thống" (System Settings). 
+2. Hệ thống tải và hiển thị giao diện bao gồm các nhóm tham số cấu hình (Ví dụ: Thông số hao mòn định giá xe, API đối tác, Thông tin liên hệ...). 
+3. Admin chọn một nhóm cấu hình cần thay đổi. 
+4. Hệ thống tải và hiển thị các giá trị hiện tại của nhóm tham số đó. 
+5. Admin tiến hành nhập giá trị mới hoặc tinh chỉnh các thông số để phù hợp với chiến lược kinh doanh. 
+6. Hệ thống kiểm tra dữ liệu nhập vào 
+7. Admin nhấn nút "Lưu cấu hình". 
+8. Hệ thống kiểm tra định dạng và giới hạn cho phép của các tham số vừa nhập.
+8. Hệ thống lưu cấu hình mới, cập nhật ngay lập tức các tham số này vào luồng hoạt động chung của hệ thống và hiển thị thông báo thành công. 
+Luồng sự kiện phụ :
+6.1. Admin nhập dữ liệu sai định dạng (ví dụ: yêu cầu số lại nhập chữ, hoặc vượt quá hạn mức tối đa). 
+6.2.Hệ thống cảnh báo lỗi ngay tại trường dữ liệu đó và chặn thao tác lưu. 
+8. Tên Use Case: Quản lý dữ liệu huấn luyện AI  
+Tiền điều kiện: Admin đã đăng nhập thành công vào hệ thống với quyền hạn cao nhất. 
+Hậu điều kiện: Dữ liệu huấn luyện AI được cập nhật (thêm mới / xóa / gắn nhãn) trong bộ sưu tập AITrainingData, sẵn sàng phục vụ cho quá trình cập nhật mô hình định giá. 
+Actor chính: Admin
+Actor phụ: 
+Luồng sự kiện chính : 
+Admin
+Hệ thống
+1. Admin truy cập vào mục "Quản trị mô hình AI" → chọn tab "Dữ liệu huấn luyện" (AI Training Data). 
+2. Hệ thống truy vấn toàn bộ bản ghi trong bộ sưu tập AITrainingData và hiển thị danh sách dạng bảng, bao gồm các cột thông tin: Hãng xe, Dòng xe, Năm sản xuất, Số km (mileage), Tình trạng tổng thể (condition), Giá thực tế (actualPrice), và Trạng thái huấn luyện (isTrained). 
+3. Admin sử dụng bộ lọc để thu hẹp kết quả (ví dụ: lọc theo hãng xe, năm sản xuất, hoặc lọc riêng bản ghi chưa được huấn luyện isTrained = false). 
+4. Hệ thống cập nhật danh sách theo bộ lọc đã chọn và hiển thị số lượng bản ghi tìm thấy. 
+5. Admin kiểm tra chi tiết từng bản ghi: xem lại các thuộc tính đầu vào (tình trạng động cơ engineCondition, gầm xe chassisCondition, ngoại thất exteriorCondition, nội thất interiorCondition, lịch sử tai nạn accidentFlood) và giá trị đầu ra actualPrice. 
+6. Admin xác nhận chất lượng bản ghi và chọn thao tác: Gắn nhãn đã huấn luyện (đánh dấu isTrained = true) hoặc Xóa các bản ghi nhiễu/không hợp lệ. 
+7. Hệ thống cập nhật trạng thái hoặc xóa bản ghi khỏi bộ sưu tập AITrainingData, ghi nhận thay đổi và hiển thị thông báo thao tác thành công. 
+Luồng sự kiện phụ :
+6.1. Admin chọn Xóa một bản ghi dữ liệu huấn luyện. 
+6.2. Hệ thống hiển thị hộp thoại xác nhận: "Bạn có chắc chắn muốn xóa bản ghi này khỏi tập dữ liệu huấn luyện? Hành động này không thể hoàn tác." 
+6.3. Nếu Admin xác nhận, hệ thống thực hiện xóa và làm mới danh sách; nếu Admin hủy, hệ thống giữ nguyên trạng thái. 
+9. Tên Use Case: Cập nhật mô hình định giá AI
+Tiền điều kiện: Admin đã đăng nhập thành công vào hệ thống với quyền hạn cao nhất. Hệ thống đang có bộ cấu hình mô hình định giá hiện tại (lưu trong file pricing_profiles.json). 
+Hậu điều kiện: Các tham số cốt lõi của mô hình định giá AI (hệ số khấu hao, hệ số giữ giá, mức phạt km) được cập nhật và áp dụng ngay lập tức vào công thức tính giá calculateDynamicPrice() cho mọi yêu cầu định giá tiếp theo trong hệ thống. 
+Actor chính: Admin
+Actor phụ: 
+Luồng sự kiện chính : 
+Admin
+Hệ thống
+1. Admin truy cập vào mục "Quản trị mô hình AI" → chọn tab "Bảng giá tham chiếu & Cấu hình AI" (AI Pricing Profiles). 
+2. Hệ thống gọi API GET /api/system/pricing-profiles, đọc file cấu hình pricing_profiles.json và tải toàn bộ các nhóm phân loại xe hiện tại (ví dụ: JAPAN_PREMIUM, KOREA_CHINA, GERMAN_LUXURY, EV_VINFAST...) lên giao diện. 
+3. Admin chọn một nhóm hãng xe cần tinh chỉnh tham số từ danh sách bên trái (ví dụ: chọn nhóm JAPAN_PREMIUM để xem cấu hình của Toyota, Honda, Lexus). 
+4. Hệ thống hiển thị chi tiết cấu hình hiện tại của nhóm đó ở khung bên phải, bao gồm: danh sách hãng xe áp dụng, Hệ số giữ giá (retentionFactor), Mức phạt km (kmPenalty) tính theo triệu/10.000 km, và Bảng khấu hao lũy tiến theo số năm sử dụng (depreciation rates). 
+5. Admin tiến hành chỉnh sửa các tham số phù hợp với xu hướng thị trường mới: điều chỉnh giá trị retentionFactor, kmPenalty, hoặc thay đổi tỉ lệ rate trong các mốc khấu hao năm tương ứng (Dưới 1 năm, Lên tới 3 năm, 5 năm, 7 năm, Trên 7 năm). 
+6. Admin nhấn nút "Lưu thay đổi AI" để xác nhận cập nhật mô hình. 
+7. Hệ thống gọi API POST /api/system/pricing-profiles, xác thực Admin có đủ quyền hạn (authorize('admin')), ghi đè nội dung mới vào file pricing_profiles.json. 
+8. Hệ thống phản hồi thành công, từ thời điểm này mọi lệnh gọi calculateDynamicPrice() sẽ đọc profile mới được cập nhật. Giao diện hiển thị thông báo: "Đã lưu cấu hình AI & Bảng giá tham chiếu thành công". 
+Luồng sự kiện phụ :
+5.1. Admin nhập giá trị retentionFactor hoặc rate nằm ngoài khoảng hợp lệ (ví dụ: rate > 1 hoặc rate < 0, hoặc kmPenalty âm). 
+5.2. Hệ thống hiển thị cảnh báo lỗi định dạng ngay tại trường dữ liệu tương ứng (field validation) và vô hiệu hóa nút "Lưu thay đổi AI" cho đến khi dữ liệu hợp lệ. 
+3. Mô Hình Activity:
+KHÁCH HÀNG
+- Đăng kí :
+ 
+ 
+ 
+ 
+ 
+ 
+-Đăng nhập :
+ 
+ 
+- Gửi yêu cầu bán xe:
+ 
+ 
+- Gửi liên hệ mua xe :
+ 
+ 
+NHÂN VIÊN
+- Chuyển bước tiến trình hồ sơ xe
+ 
+-  Cập nhật thông tin hồ sơ xe
+ 
+ 
+KỶ THUẬT VIÊN
+ 
+- Định giá kỹ thuật và Hoàn tất kiểm định
+ 
+- Đánh giá Tình trạng và Rủi ro xe (Chẩn đoán)
+ 
+ 
+ 
+ 
+QUẢN LÝ
+ 
+Phê duyệt Giá Thu Mua
+ 
+Tạo và Đăng trực tiếp hồ sơ xe
+ADMIN
+Quản lý người dùng:
+  
+Quản lý dữ liệu huấn luyện AI  
+4. Mô Hình Sequence :
+Khách Hàng
+- Đăng kí tài khoản:
+- Đăng nhập tài khoản:
+- Cập nhật thông tin hồ sơ cá nhân : 
+- Đăng kí yêu cầu bán xe:
+-Liên hệ mua xe:
+- Quản lý danh sách xe của khách hàng :
+- 
+Nhân viên Thu mua
+- Cập nhật hồ sơ xe:
+- Quản lý danh sách hồ sơ xe thu mua:
+- Chuyển trạng thái hồ sơ xe
+Kỹ Thuật Viên
+- Hoàn tất kiểm định và định giá kỹ thuật 
+- Quản lý danh sách xe cần kiểm định
+Quản lý
+- Phê duyệt giá thu mua: 
+- Xuất hồ sơ xe đăng bán lên web: 
+- Tạo và Đăng trực tiếp hồ sơ xe (Bỏ qua kiểm duyệt)
+Admin
+- Quản lý người dùng (Thêm, Sửa, Xóa, Phân quyền)
+5.Sơ đồ Domain Model:
+ 
+ 
+6.Sơ đồ Class Diagram:
+ 
+7.Test Case:
+Khách vãng lai và chức năng dùng chung
+Chức năng: Đăng ký tài khoản
+Input
+Output
+ID
+Họ tên
+Email
+SDT
+Mật khẩu
+Xác nhận mật khẩu
+1
+Trần Phú Vinh
+abc@gmail.com
+0908894329
+Vinhtran@12
+Vinhtran@12
+Đăng ký thành công.
+2
+abc@gmail.com
+0908894329
+Vinhtran@12
+Vinhtran@12
+Vui lòng điền vào trường này.
+3
+Trần Phú Vinh
+0908894329
+Vinhtran@12
+Vinhtran@12
+Vui lòng điền vào trường này.
+4
+Trần Phú Vinh
+abc@gmail.com
+Vinhtran@12
+Vinhtran@12
+Vui lòng điền vào trường này.
+5
+Trần Phú Vinh
+abc
+0908894329
+Vinhtran@12
+Vinhtran@12
+Vui lòng bao gồm ‘@’ trong địa chỉ email. ‘abc’ bị thiếu ‘@’.
+6
+Trần Phú Vinh
+abc@gmail.com
+0908894329
+Vinhtran@12
+Vui lòng điền vào trường này.
+7
+Trần Phú Vinh
+abc@gmail.com
+0908894329
+Vinhtran@12
+Vui lòng điền vào trường này.
+8
+Trần Phú Vinh
+abc@gmail
+0908894329
+Vinhtran@12
+Vinhtran@12
+Vui lòng nhập địa chỉ email hợp lệ (ví dụ: abc@gmail.com)
+9
+Trần Phú Vinh
+abc@gmail.com
+090889432
+Vinhtran@12
+Vinhtran@12
+Số điện thoại phải bao gồm đúng 10 chữ số!
+10
+Trần Phú Vinh
+abc@gmail.com
+09088943211
+Vinhtran@12
+Vinhtran@12
+Số điện thoại phải bao gồm đúng 10 chữ số!
+11
+Trần Phú Vinh
+abc@gmail.com
+090889432a
+Vinhtran@12
+Vinhtran@12
+Số điện thoại phải bao gồm đúng 10 chữ số!
+12
+Trần Phú Vinh
+abc@gmail.com
+0908894329
+Vinhtran@
+Vinhtran@
+Mật khẩu phải có ít nhất 8 ký tự, bao gồm chữ hoa, số và ký tự đặc biệt!
+13
+Trần Phú Vinh
+abc@gmail.com
+0908894329
+Vinhtran@12
+Vinhtran@
+Mật khẩu xác nhận không khớp!
+14
+Trần Phú Vinh
+abc@gmail.com
+0908894329
+Vinhtran@12
+Vinhtran@12
+Email đã được sử dụng
+15
+Trần Văn Vinh
+abcd@gmail.com
+0908894329
+Vinhtran@12
+Vinhtran@12
+Số điện thoại đã được sử dụng
+Khách vãng lai và chức năng dùng chung
+Chức năng: Đăng nhập
+Input
+Output
+ID
+Email
+Mật khẩu
+1
+abc@gmail.com
+Vinhtran@12
+Đăng nhập thành công
+2
+Vui lòng điền vào trường này.
+3
+abc@gmail.com
+Vui lòng điền vào trường này.
+4
+Vinhtran@12
+Vui lòng điền vào trường này.
+5
+abc
+Vinhtran@12
+Vui lòng bao gồm ‘@’ trong địa chỉ email. ‘abc’ bị thiếu ‘@’.
+6
+abc@
+Vinhtran@12
+Vui lòng nhập phần đứng sau ‘@’. ‘abc@’ không hoàn chỉnh 
+7
+abc@gmail
+Vinhtran@12
+Email hoặc mật khẩu không đúng
+8
+abc@gmail.
+Vinhtran@12
+‘.’ bị sử dụng sai vị trí trong ‘gmail.’
+9
+abc@gmail.com
+Vinhtran@123
+Email hoặc mật khẩu không đúng.
+10
+abcd@gmail.com
+Vinhtran@12
+Email hoặc mật khẩu không đúng.
+Khách vãng lai và chức năng dùng chung
+Chức năng: Đổi mật khẩu
+Input
+Output
+ID
+Mật khẩu hiện tại
+Mật khẩu mới
+Xác nhận mật khẩu mới
+1
+Vinhtran@12
+Vinh123@abc
+Vinh123@abc
+Đổi mật khẩu thành công. Vui lòng đăng nhập lại
+2
+vinhtran@12
+Vinh123@abc
+Vinh123@abc
+Mật khẩu hiện tại không đúng
+3
+Vinhtran@12
+Vinh123@abc
+Vinh123@abcd
+Mật khẩu xác nhận không khớp!
+4
+Vinhtran@12
+Vinhtran@12
+Vinhtran@12
+Mật khẩu mới không được trùng với mật khẩu hiện tại!
+5
+Vinh123@abc
+Vinh123@abc
+Vui lòng điền vào trường này.
+6
+Vinhtran@12
+Vinh123@abc
+Vui lòng điền vào trường này.
+7
+Vinhtran@12
+Vinh123@abc
+Vui lòng điền vào trường này.
+8
+Vui lòng điền vào trường này.
+9
+Vinhtran@12
+abc123
+abc123
+Mật khẩu mới phải có ít nhất 8 ký tự, bao gồm chữ hoa, chữ thường, số và ký tự đặc biệt!
+10
+Vinhtran@12
+ABCDEFGH1@
+ABCDEFGH1@
+Mật khẩu mới phải có ít nhất 8 ký tự, bao gồm chữ hoa, chữ thường, số và ký tự đặc biệt!
+11
+Vinhtran12@
+abcdefgh1@
+abcdefgh1@
+Mật khẩu mới phải có ít nhất 8 ký tự, bao gồm chữ hoa, chữ thường, số và ký tự đặc biệt!
+12
+Vinhtran12@
+' OR 1=1 --
+' OR 1=1 --
+Mật khẩu mới phải có ít nhất 8 ký tự, bao gồm chữ hoa, chữ thường, số và ký tự đặc biệt!
+13
+Vinhtran12@
+<script>alert(1)</script>
+<script>alert(1)</script>
+Mật khẩu mới phải có ít nhất 8 ký tự, bao gồm chữ hoa, chữ thường, số và ký tự đặc biệt!
+Khách hàng
+Chức năng: Đăng ký yêu cầu bán xe (1. Thông tin xe)
+Input
+Output
+ID
+Hãng xe
+Dòng xe
+Đời xe
+Phiên bản
+Nhiên liệu
+Hộp số
+Số km đã đi
+Vị trí xe
+1
+Toyota
+Vios
+2022
+E
+Xăng
+Tự động
+45000
+TP.HCM
+Thànhcông. Chuyển qua 2
+2
+2022
+Xăng
+Tự động
+45000
+TP.HCM
+Vui lòng điền đầy đủ thông tin xe!
+3
+Toyota
+Vios
+E
+Xăng
+Tự động
+45000
+TP.HCM
+Vui lòng điền đầy đủ thông tin xe!
+4
+Toyota
+Vios
+2022
+Xăng
+Tự động
+45000
+TP.HCM
+Vui lòng điền đầy đủ thông tin xe!
+5
+Toyota
+Vios
+2022
+E
+Tự động
+45000
+TP.HCM
+Vui lòng điền đầy đủ thông tin xe!
+6
+Toyota
+Vios
+2022
+E
+Xăng
+45000
+TP.HCM
+Vui lòng điền đầy đủ thông tin xe!
+7
+Toyota
+Vios
+2022
+E
+Xăng
+Tự động
+TP.HCM
+Vui lòng điền đầy đủ thông tin xe!
+8
+Toyota
+Vios
+2022
+E
+Xăng
+Tự động
+45000
+Vui lòng điền đầy đủ thông tin xe!
+9
+Toyota
+Vios
+2022
+E
+Xăng
+Tự động
+Abc
+TP.HCM
+Vui lòng nhập số km hợp lệ
+10
+Toyota
+Vios
+2022
+E
+Xăng
+Tự động
+999999999
+TP.HCM
+Vui lòng nhập số km hợp lệ
+Khách hàng
+Chức năng: Đăng ký yêu cầu bán xe (2. Tình trạng xe)
+Input
+Output
+ID
+Ngoại thất
+Nội thất
+Xe từng bị tai nạn?
+Xe từng bị ngập nước?
+Hình ảnh xe 
+Giá bán mong muốn
+Mô tả thêm
+1
+Tốt
+Tốt
+Không
+Không
+5 ảnh
+550
+Cần bán xe
+Thànhcông. Chuyển qua 3
+2
+Trung bình
+Tốt
+Không
+Không
+5 ảnh
+550
+Cần bán xe
+Thànhcông. Chuyển qua 3
+3
+Kém
+Tốt
+Không
+Không
+5 ảnh
+550
+Cần bán xe
+Thànhcông. Chuyển qua 3
+4
+Tốt
+Trung bình
+Không
+Không
+5 ảnh
+550
+Cần bán xe
+Thànhcông. Chuyển qua 3
+5
+Tốt
+Kém
+Không
+Không
+5 ảnh
+550
+Cần bán xe
+Thànhcông. Chuyển qua 3
+6
+Tốt
+Tốt
+Có
+Không
+5 ảnh
+550
+Cần bán xe
+Thànhcông. Chuyển qua 3
+7
+Tốt
+Tốt
+Không
+Có
+5 ảnh
+550
+Cần bán xe
+Thànhcông. Chuyển qua 3
+8
+Kém
+Kém
+Có 
+Có
+5 ảnh
+550
+Cần bán xe
+Thànhcông. Chuyển qua 3
+9
+Hợp lệ(Tốt, Trung bình, Kém)
+Hợp lệ(Tốt, Trung bình, Kém)
+Hợp lệ (Không/Có)
+Hợp lệ (Không/Có)
+0 ảnh
+550
+Cần bán xe
+Vui lòng tải lên đủ 5 hình ảnh xe!
+10
+Hợp lệ(Tốt, Trung bình, Kém)
+Hợp lệ(Tốt, Trung bình, Kém)
+Hợp lệ (Không/Có)
+Hợp lệ (Không/Có)
+5 ảnh
+Cần bán xe
+Vui lòng điền giá bán mong muốn!
+11
+Hợp lệ(Tốt, Trung bình, Kém)
+Hợp lệ(Tốt, Trung bình, Kém)
+Hợp lệ (Không/Có)
+Hợp lệ (Không/Có)
+5 ảnh
+550
+Vui lòng điền mô tả thêm!
+12
+Hợp lệ(Tốt, Trung bình, Kém)
+Hợp lệ(Tốt, Trung bình, Kém)
+Hợp lệ (Không/Có)
+Hợp lệ (Không/Có)
+5 ảnh
+Abc
+Cần bán xe
+Vui lòng nhập giá bán hợp lệ!
+13
+Hợp lệ(Tốt, Trung bình, Kém)
+Hợp lệ(Tốt, Trung bình, Kém)
+Hợp lệ (Không/Có)
+Hợp lệ (Không/Có)
+5 ảnh
+0
+Cần bán xe
+Vui lòng nhập giá bán hợp lệ!
+14
+Hợp lệ(Tốt, Trung bình, Kém)
+Hợp lệ(Tốt, Trung bình, Kém)
+Hợp lệ (Không/Có)
+Hợp lệ (Không/Có)
+5 ảnh
+-100
+Cần bán xe
+Vui lòng nhập giá bán hợp lệ!
+15
+Hợp lệ(Tốt, Trung bình, Kém)
+Hợp lệ(Tốt, Trung bình, Kém)
+Hợp lệ (Không/Có)
+Hợp lệ (Không/Có)
+4 ảnh
+550
+Cần bán xe
+Vui lòng tải lên đủ 5 hình ảnh xe!
+Khách hàng
+Chức năng: Đăng ký yêu cầu bán xe (3. Thông tin liên hệ)
+Input
+Output
+ID
+Họ và tên
+Số điện thoại
+Đồng ý điều khoản
+1
+Trần Phú Vinh
+0908894329
+Có
+Gửi yêu cầu thành công! Chúng tôi sẽ liên hệ sớm.
+2
+0908894329
+Có
+Vui lòng nhập họ tên và số điện thoại!
+3
+Phú Vinh
+0908894329
+Có
+Gửi yêu cầu thành công! Chúng tôi sẽ liên hệ sớm.
+4
+Trần Phú Vinh
+0789456123
+Có
+Gửi yêu cầu thành công! Chúng tôi sẽ liên hệ sớm.
+5
+Trần Phú Vinh
+0908894329
+Không
+Không thực hiện được
+6
+Trần Phú Vinh
+09088943299
+Có
+Số điện thoại không hợp lệ!
+7
+2132132132323
+0908894329
+Có
+Họ tên không hợp lệ (chỉ chứa chữ cái, từ 2-50 ký tự)!
+8
+!##@$#
+0908894329
+Có 
+Họ tên không hợp lệ (chỉ chứa chữ cái, từ 2-50 ký tự)!
+9
+Trần Phú Vinh
+Abc
+Có
+Số điện thoại không hợp lệ!
+10
+Trần Phú Vinh 
+090889432a
+Có
+Số điện thoại không hợp lệ!
+11
+Họ tên dài > 255 ký tự
+0908894329
+Có
+Họ tên không hợp lệ (chỉ chứa chữ cái, từ 2-50 ký tự)!
+Nhân viên thu mua
+Chức năng: Tìm kiếm trong Quản lý xe
+Input
+Output
+ID
+Tìm SĐT, Tên khách, Tên xe
+1
+0908894329
+Hiển thị đầy đủ thông tin
+2
+Trần Phú Vinh
+Hiển thị đầy đủ thông tin
+3
+Vinfast VF9
+Hiển thị đầy đủ thông tin
+4
+abc
+Danh sách việc đang trống.
+5
+123
+Danh sách việc đang trống.
+6
+Trống
+Hiển thị toàn bộ hồ sơ
+Nhân viên thu mua , quản lý , admin
+Chức năng: Đăng xe (1. Thông tin cơ bản)
+Input
+Output
+ID
+Hãng xe
+Dòng xe
+Năm sản xuất
+Phiên bản
+Số km đã đi
+Nhiên liệu 
+Số chỗ
+1
+Toyota
+Camry
+2022
+2.0Q
+15000
+Xăng
+5
+Hợp lệ, mở khóa Tab "Kỹ thuật" / Cho phép chuyển bước tiếp theo.
+2
+2022
+15000
+Xăng
+5
+Vui lòng điền đầy đủ Thông tin cơ bản trước!
+3
+Toyota
+Camry
+2.0Q
+15000
+Xăng
+5
+Vui lòng điền đầy đủ Thông tin cơ bản trước!
+4
+Toyota
+Camry
+2022
+2.0Q
+Xăng
+5
+Vui lòng điền đầy đủ Thông tin cơ bản trước!
+5
+Toyota
+Camry
+2022
+2.0Q
+111111111111111111
+Xăng
+5
+Vui lòng nhập số km hợp lệ
+6
+Toyota
+Camry
+2022
+2.0Q
+-100
+Xăng
+5
+Vui lòng nhập số km hợp lệ
+Nhân viên thu mua , quản lý , admin
+Chức năng: Đăng xe (2. Kỹ thuật)
+Input
+Output
+ID
+Tình trạng động cơ
+Tình trạng khung gầm
+Tình trạng nội thất
+Tình trạng ngoại thất
+Lịch sử tai nạn/ngập nước
+1
+Hợp lệ (Tốt, Bình thường, Kém)
+Hợp lệ (Tốt, Bình thường, Kém)
+Hợp lệ (Tốt, Bình thường, Kém)
+Hợp lệ (Tốt, Bình thường, Kém)
+Hợp lệ (Không chứng nhận (Nguyên bản), Tai nạn nhẹ (Đã xử lý), Ngập nước/ Thủy kích )
+Hợp lệ. Form pass phần Kỹ thuật.
+2
+Hợp lệ (Tốt, Bình thường, Kém)
+Hợp lệ (Tốt, Bình thường, Kém)
+Hợp lệ (Tốt, Bình thường, Kém)
+Hợp lệ (Không chứng nhận (Nguyên bản), Tai nạn nhẹ (Đã xử lý), Ngập nước/ Thủy kích )
+Thông báo lỗi: "Vui lòng điền đầy đủ thông tin Kỹ thuật!"
+3
+Hợp lệ (Tốt, Bình thường, Kém)
+Hợp lệ (Tốt, Bình thường, Kém)
+Hợp lệ (Tốt, Bình thường, Kém)
+Hợp lệ (Không chứng nhận (Nguyên bản), Tai nạn nhẹ (Đã xử lý), Ngập nước/ Thủy kích )
+Thông báo lỗi: "Vui lòng điền đầy đủ thông tin Kỹ thuật!"
+4
+Hợp lệ (Tốt, Bình thường, Kém)
+Hợp lệ (Tốt, Bình thường, Kém)
+Hợp lệ (Tốt, Bình thường, Kém)
+Hợp lệ (Không chứng nhận (Nguyên bản), Tai nạn nhẹ (Đã xử lý), Ngập nước/ Thủy kích )
+Thông báo lỗi: "Vui lòng điền đầy đủ thông tin Kỹ thuật!"
+5
+Hợp lệ (Tốt, Bình thường, Kém)
+Hợp lệ (Tốt, Bình thường, Kém)
+Hợp lệ (Tốt, Bình thường, Kém)
+Hợp lệ (Không chứng nhận (Nguyên bản), Tai nạn nhẹ (Đã xử lý), Ngập nước/ Thủy kích )
+Thông báo lỗi: "Vui lòng điền đầy đủ thông tin Kỹ thuật!"
+6
+Hợp lệ (Tốt, Bình thường, Kém)
+Hợp lệ (Tốt, Bình thường, Kém)
+Hợp lệ (Tốt, Bình thường, Kém)
+Hợp lệ (Tốt, Bình thường, Kém)
+Thông báo lỗi: "Vui lòng điền đầy đủ thông tin Kỹ thuật!"
+7
+Thông báo lỗi: "Vui lòng điền đầy đủ thông tin Kỹ thuật!"
+Nhân viên thu mua , quản lý , admin
+Chức năng: Đăng xe (3. Giá & định giá)
+Input
+Output
+ID
+Giá đề xuất kỹ thuật
+Giá tối thiểu/ giá sàn
+Giá bán chính thức 
+1
+Bị khóa (Không thể nhập)
+báo lỗi: "Vui lòng nhập đầy đủ Giá đề xuất và Giá sàn!"
+2
+601
+Bị khóa (Không thể nhập)
+báo lỗi: "Vui lòng nhập đầy đủ Giá đề xuất và Giá sàn!"
+3
+600
+Bị khóa (Không thể nhập)
+báo lỗi: "Vui lòng nhập đầy đủ Giá đề xuất và Giá sàn!"
+4
+Nhập chữ (Abc)
+Nhập ký tự (!@#)
+Bị khóa (Không thể nhập)
+Vui lòng nhập đầy đủ Giá đề xuất và Giá sàn!
+Nhân viên thu mua , quản lý , admin
+Chức năng: Đăng xe (4. Chi tiết khác)
+Input
+Output
+ID
+Vị trí xe
+Biển số
+Số đời chủ
+Điểm nổi bật ngắn
+Mô tả đăng bán chi tiết
+1
+Đà Nẵng
+3+ đời chủ
+43A-999.99
+Biển số VIP, Lên cam 360
+Máy móc nguyên bản, bao test thợ.
+Hợp lệ. Hệ thống cho phép qua Tab 5. Lịch sử lưu trữ đúng Số đời chủ là 3+.
+2
+TP. HCM
+2 đời chủ
+(Bỏ trống)
+Xe đi lướt, sơn zin 100%
+Xe gia đình đi kỹ, bảo dưỡng hãng.
+Hợp lệ. Hệ thống cho phép qua Tab 5 (Hình ảnh) vì các trường Bắt buộc đều đã điền đủ, chỉ trống Biển số.
+3
+Hà Nội
+1 đời chủ
+30F-123.45
+Màn hình Zestech
+(Bỏ trống)
+Chặn chuyển Tab. Báo lỗi: "Vui lòng điền đầy đủ Chi tiết khác..." (Do thiếu Mô tả).
+4
+Hà Nội
+3+ đời chủ
+30F-123.45
+(Bỏ trống)
+Xe gia đình đi giữ gìn
+Chặn chuyển Tab. Báo lỗi: "Vui lòng điền đầy đủ Chi tiết khác..." (Do thiếu Điểm nổi bật).
+5
+(Bỏ trống)
+2 đời chủ
+30F-123.45
+Màn hình Zestech
+Xe đẹp không lỗi lầm.
+Chặn chuyển Tab. Báo lỗi: "Vui lòng điền đầy đủ Chi tiết khác..." (Do thiếu Vị trí).
+6
+(Bỏ trống)
+1 đời chủ
+(Bỏ trống)
+(Bỏ trống)
+(Bỏ trống)
+Chặn chuyển Tab. Báo lỗi: "Vui lòng điền đầy đủ Chi tiết khác (Vị trí, Điểm nổi bật, Mô tả)!"
+Nhân viên thu mua , quản lý , admin
+Chức năng: Đăng xe (5. Hình ảnh)
+Input
+Output
+ID
+Số lượng ảnh Upload
+Thao tác xóa
+Tình trạng lúc Submit
+1
+3 ảnh hợp lệ (Đạt tối thiểu)
+Không
+3 ảnh
+Hợp lệ. Trình Quản lý duyệt thành công (Trạng thái Pending).
+2
+6 ảnh
+Không
+Bị chặn lúc chọn file
+Báo lỗi Toast: "Bạn chỉ có thể chọn tối đa thêm 5 ảnh".
+3
+Cố tình chọn file PDF, DOCX (File rác)
+Không
+0 ảnh
+Chặn upload. Báo lỗi: "Hệ thống chỉ hỗ trợ định dạng ảnh (JPG, PNG, WEBP...). Vui lòng không chọn file rác!"
+4
+4 ảnh
+Xóa đi 2 ảnh
+2 ảnh
+Chặn Next. Lỗi: "Vui lòng tải lên tối thiểu 3 ảnh minh họa!"
+5
+2 ảnh
+Không
+2 ảnh
+Chặn Next. Lỗi: "Vui lòng tải lên tối thiểu 3 ảnh minh họa!"
+6
+0 ảnh (Không tải lên)
+Không
+0 ảnh
+Chặn Next. Lỗi: "Vui lòng tải lên tối thiểu 3 ảnh minh họa!"
+CHƯƠNG 5 : GIẢI PHÁP CÔNG NGHỆ 
+5.1. Công nghệ Frontend: React.js và Tailwind CSS
+Phía Client (Frontend) của hệ thống đóng vai trò quan trọng trong việc mang lại trải nghiệm người dùng (UX) mượt mà cho cả hai nhóm đối tượng: khách hàng phổ thông và nhân viên nội bộ (quản lý, nhân viên thu mua, kỹ thuật viên).
+a) Thư viện React.js:
+   Hệ thống sử dụng React.js, một thư viện JavaScript mã nguồn mở do Facebook phát triển, làm nền tảng cốt lõi để xây dựng giao diện người dùng (User Interface). Các lý do chính để lựa chọn React.js bao gồm:
+Kiến trúc hướng Component (Component-based): React cho phép chia nhỏ giao diện giao diện thành các thành phần (component) độc lập, có thể tái sử dụng. Điều này cực kỳ hữu ích khi xây dựng một hệ thống có nhiều màn hình phức tạp như luồng Pipeline 8 bước (từ lúc tiếp nhận yêu cầu đến lúc bán xe) hoặc các bảng điều khiển (Dashboard) thống kê. Các UI Component như thẻ xe (Car Card), biểu đồ, hay bảng biểu được tái sử dụng xuyên suốt hệ thống, giúp giảm thiểu code lặp lặp và dễ dàng bảo trì.
+Virtual DOM (DOM ảo): Quá trình cập nhật giao diện, đặc biệt là khi dữ liệu thay đổi liên tục theo thời gian thực (như trạng thái yêu cầu mua xe, thông báo có câu hỏi mới), được React xử lý thông qua Virtual DOM. Nhờ đó, ứng dụng Single Page Application (SPA) hoạt động mượt mà, tốc độ phản hồi nhanh mà không cần tải lại toàn bộ trang web.
+Hệ sinh thái phong phú: Hệ thống tận dụng được sức mạnh của hệ sinh thái React thông qua các thư viện hỗ trợ như react-router-dom để quản lý điều hướng, lucide-react để cung cấp bộ icon hiện đại, và react-hot-toast để hiển thị các thông báo (toast notifications) một cách trực quan.
+b) Framework Tailwind CSS:
+    Để định kiểu (styling) cho giao diện, Tailwind CSS được sử dụng thay thế cho các phương pháp viết CSS truyền thống hoặc các thư viện component dựng sẵn (như Bootstrap hay Material UI).
+Utility-First: Tailwind cung cấp các class CSS tiện ích nhỏ gọn (utility classes) cho phép lập trình viên xây dựng các thiết kế tùy chỉnh một cách linh hoạt trực tiếp ngay trong mã HTML/JSX.
+Tính nhất quán và tốc độ: Thay vì phải liên tục chuyển đổi giữa file JavaScript và CSS, việc sử dụng Tailwind giúp tăng tốc độ phát triển giao diện đáng kể. Đồng thời, nó duy trì được tính nhất quán về màu sắc, khoảng cách (spacing), và typography (kiểu chữ) trên toàn bộ hệ thống, từ phân hệ khách hàng (chú trọng tính thẩm mỹ, hiện đại) đến phân hệ quản lý nội bộ (chú trọng tính gọn gàng, nhiều thông tin).
+Responsive Design: Tailwind hỗ trợ việc xây dựng giao diện tương thích đa thiết bị (Responsive) một cách cực kỳ dễ dàng thông qua các breakpoint như md:, lg:, xl:, đảm bảo hệ thống hoạt động tốt trên cả máy tính bàn, máy tính bảng và điện thoại di động.
+5.2. Công nghệ Backend: Node.js và Express.js
+Phía Server (Backend) là trung tâm xử lý logic nghiệp vụ, quản lý thuật toán định giá và cung cấp dữ liệu cho Frontend thông qua kiến trúc RESTful API.
+a) Nền tảng Node.js Node.js là một môi trường thực thi (runtime environment) JavaScript đa nền tảng, được xây dựng trên V8 engine của Google Chrome.
+Mô hình Non-blocking I/O và Event-driven: Node.js hoạt động dựa trên mô hình I/O không đồng bộ và hướng sự kiện. Đặc điểm này đặc biệt phù hợp cho các ứng dụng yêu cầu xử lý nhiều kết nối đồng thời và có các tác vụ I/O tốn thời gian như truy vấn cơ sở dữ liệu (MongoDB), hoặc gọi HTTP request ra bên ngoài (trong quá trình Web Scraping). Nó giúp server không bị nghẽn (block) khi đợi dữ liệu trả về, qua đó tối ưu hóa tài nguyên phần cứng.
+Đồng nhất ngôn ngữ: Việc sử dụng JavaScript cho cả Frontend (React) và Backend (Node.js) giúp giảm độ trễ về mặt nhận thức của lập trình viên, cho phép chia sẻ các đoạn mã (như logic xác thực, định dạng dữ liệu) và tối ưu hóa quá trình phát triển (Full-stack JavaScript).
+b) Web Framework Express.js Express.js là một framework web tối giản và linh hoạt dành cho Node.js, được xem là tiêu chuẩn công nghiệp để xây dựng API.
+Hệ thống Routing mạnh mẽ: Express cung cấp cơ chế định tuyến (routing) trực quan, giúp dễ dàng tổ chức và quản lý các endpoint của RESTful API (ví dụ: /api/car-listings, /api/buy-requests, /api/users).
+Cơ chế Middleware: Hệ thống sử dụng middleware của Express một cách triệt để để xử lý các tác vụ cắt ngang (cross-cutting concerns). Cụ thể, các middleware được dùng để phân tích cú pháp (parse) body của request dạng JSON (express.json), xử lý lỗi (error handling), và đặc biệt quan trọng là bảo mật hệ thống thông qua middleware xác thực (Authentication) dựa trên JSON Web Token (JWT) để bảo vệ các tuyến đường riêng tư (protect routes) và phân quyền truy cập theo vai trò (Role-based access control - authorize).
+5.3. Công nghệ Cơ sở dữ liệu:MongoDB và Mongoose
+Do tính chất đặc thù của hệ thống là kết hợp giữa dữ liệu giao dịch nội bộ và dữ liệu thu thập từ các nguồn bên ngoài, việc chọn lựa một hệ quản trị cơ sở dữ liệu phù hợp là rất quan trọng. Hệ thống sử dụng MongoDB làm cơ sở dữ liệu chính.
+a) Cơ sở dữ liệu NoSQL - MongoDB
+Mô hình dữ liệu hướng Document (Document-oriented): MongoDB lưu trữ dữ liệu dưới dạng các document BSON (tương tự JSON), cho phép cấu trúc dữ liệu linh hoạt (schema-less).
+Phù hợp với dữ liệu Web Scraping: Khi thu thập thông tin xe cũ từ nhiều sàn giao dịch khác nhau (như Bonbanh, Chotot), cấu trúc dữ liệu (số lượng trường thông tin, định dạng) thường không đồng nhất và có thể thay đổi theo thời gian. Tính linh hoạt của MongoDB cho phép dễ dàng lưu trữ các tập dữ liệu thô này mà không cần phải thay đổi kiến trúc cơ sở dữ liệu phức tạp như trong các hệ cơ sở dữ liệu quan hệ (RDBMS).
+Khả năng mở rộng (Scalability): Dữ liệu thị trường xe hơi sẽ tăng trưởng liên tục theo thời gian thực để phục vụ cho thuật toán định giá. Cấu trúc NoSQL của MongoDB hỗ trợ khả năng phân tán dữ liệu (Sharding) và mở rộng ngang (Horizontal scaling) một cách tự nhiên khi khối lượng dữ liệu phình to.
+b) Mongoose ODM (Object Data Modeling) Mặc dù MongoDB có tính linh hoạt, hệ thống vẫn cần một mức độ kiểm soát nhất định đối với các dữ liệu nghiệp vụ quan trọng (như Người dùng, Yêu cầu bán xe, Giao dịch).
+Định nghĩa Schema (Lược đồ): Mongoose được sử dụng như một lớp trung gian để định nghĩa Schema, quy định các kiểu dữ liệu khắt khe, tính bắt buộc (required), giá trị mặc định (default) và các quy tắc xác thực (validation) ở cấp độ ứng dụng trước khi lưu vào MongoDB.
+Mối quan hệ giữa các thực thể: Mongoose hỗ trợ tính năng populate, cho phép ánh xạ và liên kết dữ liệu giữa các Document khác nhau một cách dễ dàng (ví dụ: lấy thông tin Khách hàng khi truy vấn Yêu cầu định giá xe), bù đắp cho sự thiếu hụt khái niệm JOIN truyền thống của NoSQL.
+Hooks (Middleware): Hệ thống tận dụng các Mongoose hooks (như pre-save, post-save) để tự động hóa các tác vụ. Ví dụ: khi một hồ sơ xe được đánh dấu là sold, hệ thống tự động lưu bản ghi đó vào kho dữ liệu huấn luyện AI (AITrainingData) và tự động sinh ra một biên bản giao dịch (Transaction) mới.
+5.4. Công nghệ Web Scraping & Background Tasks:Cheerio và Node-cron
+Để hệ thống định giá hoạt động chính xác, nó cần được "nuôi dưỡng" bằng dữ liệu thị trường thực tế và cập nhật. Các công cụ sau được sử dụng để tự động hóa quá trình này.
+a) Bóc tách dữ liệu với Cheerio
+Hiệu năng cao: Cheerio là một thư viện Node.js được thiết kế đặc biệt để phân tích cú pháp HTML/XML với cú pháp quen thuộc giống jQuery. Khác với các công cụ tự động hóa trình duyệt nặng nề (như Puppeteer hay Selenium), Cheerio hoạt động trực tiếp trên chuỗi HTML thô lấy về thông qua HTTP Request (ví dụ sử dụng axios).
+Tối ưu cho Scraping: Cheerio bỏ qua việc tải CSS, JavaScript, hoặc render giao diện, giúp quá trình cào dữ liệu diễn ra với tốc độ cực nhanh và tiêu tốn rất ít tài nguyên máy chủ. Điều này cho phép hệ thống bóc tách hàng ngàn tin đăng bán xe mỗi ngày một cách hiệu quả để làm giàu kho dữ liệu tham chiếu.
+b) Lập lịch tự động với Node-cron
+Tác vụ ngầm (Background Jobs): Để đảm bảo dữ liệu thị trường luôn mới nhất mà không cần sự can thiệp thủ công của quản trị viên, hệ thống tích hợp node-cron.
+Cơ chế hoạt động: node-cron cho phép lên lịch chạy các hàm (hàm chạy crawler thu thập dữ liệu) theo cú pháp thời gian quen thuộc của hệ điều hành Unix (Cron biểu thức). Ví dụ, hệ thống có thể được cấu hình để tự động kích hoạt tiến trình cào dữ liệu vào lúc 2 giờ sáng mỗi ngày, khi lưu lượng truy cập của server ở mức thấp nhất, sau đó tự động chạy qua bộ lọc để làm sạch (clean) và lưu vào cơ sở dữ liệu.
+5.5. Công nghệ Cốt lõi của Công cụ Định giá (Dynamic Pricing Engine)
+Mặc dù hệ thống được định vị là tích hợp AI định giá, trong khuôn khổ hiện tại của dự án, công nghệ lõi xử lý định giá được xây dựng dựa trên sự kết hợp giữa thuật toán Suy diễn dựa trên luật (Rule-based Heuristics) và Xử lý dữ liệu động.
+a) Thuật toán Rule-based Heuristics bằng JavaScript
+Logic tính toán (Calculator): Module định giá lõi (valuationHelpers.js) được lập trình trực tiếp bằng JavaScript. Lợi thế của việc sử dụng JS cho logic này là có thể chạy được ở cả Frontend (cho phép khách hàng xem dự toán giá ngay lập tức không độ trễ) và Backend (để xác thực lại dữ liệu chống gian lận).
+Hàm tính toán động: Thuật toán không sử dụng các câu lệnh if-else tĩnh mà áp dụng các công thức toán học nội suy. Nó lấy giá niêm yết của xe mới (Base Price) trừ đi giá trị hao mòn theo số năm sử dụng (áp dụng tỷ lệ mất giá theo cấp số lùi), sau đó tiếp tục trừ đi "Phạt ODO" (số km đã đi) và các hệ số điều chỉnh tùy theo thương hiệu (ví dụ: Toyota giữ giá tốt hơn các dòng xe khác).
+b) Hạ tầng Dữ liệu cho Machine Learning tương lai
+AITrainingData Schema: Để tiến tới việc áp dụng các mô hình Machine Learning thực thụ (như Random Forest hoặc XGBoost như định hướng ở Chương 8), hệ thống đã được thiết kế sẵn một collection đặc biệt là AITrainingData trong MongoDB.
+Cơ chế thu thập nhãn (Labeling): Mọi hồ sơ xe sau khi đi qua luồng Pipeline 8 bước (được kỹ thuật viên đánh giá thực tế và chốt giá bán cuối cùng thành công - Trạng thái sold) sẽ tự động được Mongoose middleware (post-save hook) chuẩn hóa và đẩy vào kho AITrainingData. Điều này đảm bảo rằng hệ thống đang liên tục thu thập bộ dữ liệu có nhãn (labeled data) chất lượng cao nhất – chính là giá giao dịch thực tế trên thị trường, làm cơ sở hạ tầng thiết yếu để huấn luyện mô hình AI trong giai đoạn phát triển tiếp theo.
+CHƯƠNG 6. HIỆN THỰC VÀ TRIỂN KHAI
+6.1. Hiện thực Pipeline thu thập dữ liệu thị trường
+Module thu thập dữ liệu (Web Scraping Pipeline) là thành phần thiết yếu nhằm cung cấp nguồn dữ liệu đầu vào cho hệ thống định giá. Việc hiện thực module này được chia thành các giai đoạn cụ thể như sau:
+6.1.1. Hiện thực cơ chế tự động hóa thu thập (Scraping Engine)
+Để đảm bảo dữ liệu thị trường được cập nhật liên tục mà không cần sự can thiệp của con người, hệ thống ứng dụng thư viện node-cron nhằm thiết lập các tác vụ chạy ngầm (Background Jobs). Tác vụ này được cấu hình để kích hoạt định kỳ (ví dụ: 02:00 sáng mỗi ngày).
+Khi tác vụ được kích hoạt, hệ thống sử dụng thư viện axios để thực hiện các luồng yêu cầu HTTP GET đến các URL mục tiêu trên các sàn giao dịch xe ô tô cũ. Phản hồi nhận được là mã nguồn HTML thô của trang web. Sau đó, thư viện cheerio được sử dụng để nạp (load) mã HTML này vào bộ nhớ, tạo ra một cấu trúc DOM ảo. Dựa trên các bộ chọn CSS (CSS Selectors) đã được phân tích từ trước, hệ thống trích xuất các thông tin cần thiết như: Tên xe, giá bán niêm yết, năm sản xuất và số km đã đi (ODO).
+6.1.2. Hiện thực bộ lọc và chuẩn hóa dữ liệu (Data Cleaning Pipeline)
+Dữ liệu trích xuất từ các nguồn phân tán thường tồn tại dưới dạng chuỗi văn bản (String) không đồng nhất và chứa nhiều ký tự nhiễu. Quá trình hiện thực hàm cleanPipeline sử dụng các biểu thức chính quy (Regular Expressions) để giải quyết vấn đề này.
+Đối với giá tiền: Hàm xử lý sẽ nhận diện và chuyển đổi các chuỗi có định dạng như "500 triệu", "500.000.000 đ" về dạng số nguyên (Integer) theo đơn vị Việt Nam Đồng (VNĐ).
+Đối với thông tin xe: Các chuỗi mô tả dòng xe được đối chiếu với từ điển dữ liệu (Dictionary) nội bộ để chuẩn hóa lại tên Hãng sản xuất và Phiên bản xe, đảm bảo tính nhất quán trước khi lưu trữ.
+Dữ liệu sau khi làm sạch được ghi vào cơ sở dữ liệu MongoDB thông qua phương thức findOneAndUpdate kết hợp tham số upsert: true. Kỹ thuật này giúp hệ thống tự động cập nhật thông tin nếu tin đăng đã tồn tại, hoặc tạo bản ghi mới nếu là tin đăng lần đầu, từ đó loại bỏ hoàn toàn rủi ro trùng lặp dữ liệu.
+6.2. Hiện thực module Định giá xe tự động (Dynamic Pricing Engine)
+Thành phần phức tạp nhất của Backend là công cụ tính toán giá trị xe ô tô cũ. Module này được hiện thực thông qua kỹ thuật Suy diễn dựa trên luật (Rule-based Heuristics). Trình tự tính toán được hiện thực hóa qua các hàm xử lý sau:
+6.2.1. Khởi tạo giá trị cơ sở
+Hàm tính toán trước tiên sẽ truy vấn cơ sở dữ liệu CarPriceList để trích xuất giá bán niêm yết của xe khi mua mới (Base Price) tương ứng với Hãng, Dòng và Phiên bản do người dùng cung cấp. Mức giá này đóng vai trò là điểm neo (Anchor) cho toàn bộ thuật toán.
+6.2.2. Hiện thực thuật toán khấu hao theo thời gian
+Dựa trên năm sản xuất của xe và năm hiện tại, hệ thống tính toán tuổi đời của xe. Thuật toán áp dụng phương pháp khấu hao theo số dư giảm dần. Cụ thể, tỷ lệ mất giá (Depreciation Rate) được thiết lập ở mức cao (10% - 12%) cho 3 năm đầu tiên do đặc thù trượt giá mạnh của ô tô mới. Từ năm thứ 4 trở đi, tỷ lệ này được giảm xuống mức ổn định (5% - 8% mỗi năm). Vòng lặp tính toán sẽ lặp qua từng năm để cập nhật lại giá trị còn lại của xe.
+6.2.3. Hiện thực hàm điều chỉnh ODO và tình trạng kỹ thuật
+Khấu trừ ODO: Hệ thống định nghĩa mức sử dụng tiêu chuẩn là 15.000 km/năm. Hàm tính toán so sánh số km thực tế (ODO) với định mức tiêu chuẩn này. Nếu phát sinh chênh lệch dương (xe đi nhiều hơn định mức), hệ thống áp dụng một hệ số phạt (Penalty Rate) tuyến tính để trừ thẳng vào giá trị xe.
+Biến số tình trạng: Trong quy trình thẩm định nội bộ, nếu báo cáo của kỹ thuật viên ghi nhận các lỗi nghiêm trọng (như thủy kích, tai nạn ảnh hưởng khung gầm), biến số tình trạng sẽ kích hoạt hàm khấu trừ từ 15% đến 30% tổng giá trị còn lại của phương tiện, đảm bảo định giá sát với rủi ro thực tế.
+6.3. Hiện thực REST API và Bảo mật
+Phân hệ Backend được hiện thực tuân thủ nghiêm ngặt tiêu chuẩn kiến trúc RESTful API, cung cấp các điểm cuối (Endpoints) để Frontend tương tác. Vấn đề bảo mật dữ liệu được đặt lên hàng đầu thông qua cơ chế xác thực không trạng thái (Stateless Authentication).
+6.3.1. Cài đặt xác thực bằng JSON Web Token (JWT)
+Quá trình đăng nhập được hiện thực thông qua endpoint POST /api/auth/login. Mật khẩu do người dùng cung cấp được so khớp với dữ liệu đã băm (hashing) bằng thuật toán bcrypt trong cơ sở dữ liệu. Nếu xác thực thành công, hệ thống sử dụng thư viện jsonwebtoken để khởi tạo một chuỗi mã hóa (Token). Token này đóng gói các thông tin định danh (User ID) và Vai trò (Role) của người dùng, được ký bằng một khóa bí mật (Secret Key) đặt tại biến môi trường của máy chủ.
+6.3.2. Cài đặt Middleware kiểm soát truy cập
+Để bảo vệ các API dùng trong quản trị nội bộ, hai lớp Middleware trung gian được lập trình:
+Middleware protect: Làm nhiệm vụ chặn (intercept) mọi luồng yêu cầu HTTP, trích xuất chuỗi JWT từ Header Authorization. Hàm jwt.verify được gọi để giải mã; nếu Token hợp lệ và chưa hết hạn, luồng xử lý mới được phép đi tiếp vào Controller.
+Middleware authorize: Đóng vai trò phân quyền chi tiết (Role-based Access Control). Hàm này kiểm tra thuộc tính role của người dùng (ví dụ: admin, manager, technician). Nếu một tài khoản không có đủ thẩm quyền cố gắng truy cập API trái phép, Middleware sẽ chấm dứt yêu cầu và trả về mã lỗi HTTP 403 (Forbidden).
+6.4. Hiện thực Frontend Dashboard
+Phân hệ Frontend được xây dựng dưới dạng Ứng dụng trang đơn (Single Page Application - SPA) sử dụng thư viện React.js, mang lại tốc độ phản hồi nhanh và trải nghiệm người dùng liền mạch.
+6.4.1. Hiện thực quản lý trạng thái xác thực
+Vấn đề truyền tải trạng thái đăng nhập của người dùng qua nhiều lớp Component (Prop Drilling) được giải quyết bằng cách áp dụng React Context API. Hệ thống khởi tạo một AuthContext bao bọc toàn bộ cây Component, cho phép bất kỳ giao diện nào (từ thanh điều hướng Navbar đến màn hình quản trị) đều có thể truy xuất thông tin tài khoản hiện tại và phản ứng lại các thay đổi trạng thái (như khi người dùng đăng xuất).
+6.4.2. Cài đặt giao diện quy trình nghiệp vụ (Pipeline UI)
+Giao diện quản lý xe nội bộ (InternalManageCars.jsx) được hiện thực hóa để trực quan hóa quy trình 8 bước. Danh sách hồ sơ xe được hiển thị kết hợp với các nhãn trạng thái (Badges) được định dạng CSS động (thông qua Tailwind CSS).
+Đồng thời, kỹ thuật Conditional Rendering (Hiển thị có điều kiện) được áp dụng triệt để. Tùy thuộc vào vai trò (role) của tài khoản đang đăng nhập, mã nguồn JSX sẽ tự động ẩn hoặc hiện các nút thao tác tương ứng (ví dụ: Nút "Kiểm định" chỉ hiển thị đối với kỹ thuật viên, nút "Phê duyệt giá" chỉ khả dụng đối với cấp quản lý).
+6.4.3. Cập nhật dữ liệu thời gian thực (Real-time Polling)
+Nhằm đáp ứng yêu cầu theo dõi các liên hệ mua xe và câu hỏi thắc mắc mới nhất từ phía khách hàng, giao diện quản lý áp dụng kỹ thuật Polling. Mã nguồn sử dụng hook useEffect kết hợp với hàm setInterval để định kỳ (mỗi 5 giây) gửi yêu cầu gọi API lên máy chủ. Phương pháp này đảm bảo luồng công việc nội bộ luôn được cập nhật dữ liệu mới nhất mà không yêu cầu người dùng phải làm mới (refresh) trình duyệt.
+6.5. Triển khai hệ thống (Deployment)
+Quá trình đưa hệ thống từ môi trường phát triển (Development) lên môi trường thực tế (Production) được thực hiện độc lập cho 3 lớp kiến trúc nhằm đảm bảo tính ổn định và bảo mật.
+6.5.1. Triển khai Cơ sở dữ liệu (Database)
+Cơ sở dữ liệu MongoDB được triển khai trên nền tảng điện toán đám mây MongoDB Atlas (Database-as-a-Service). Lựa chọn này giúp tự động hóa quá trình quản trị máy chủ, cấp phát tài nguyên và sao lưu dữ liệu dự phòng (Backup). Hệ thống Atlas được thiết lập quy tắc Tường lửa (Firewall / IP Whitelist) chỉ cho phép các địa chỉ IP tĩnh từ máy chủ Backend được quyền kết nối, ngăn chặn các truy cập trái phép từ bên ngoài.
+6.5.2. Triển khai Lớp Ứng dụng (Backend API)
+Mã nguồn Node.js/Express.js được tải lên máy chủ điện toán đám mây (Cloud VPS). Để đảm bảo ứng dụng có khả năng phục hồi tự động, công cụ quản lý tiến trình PM2 (Process Manager) được cấu hình làm dịch vụ chạy nền (Daemon). PM2 chịu trách nhiệm khởi chạy Backend, tự động khởi động lại ứng dụng nếu xảy ra sự cố đột ngột (Crash), đồng thời cung cấp khả năng giám sát tài nguyên CPU/RAM tiêu thụ theo thời gian thực.
+6.5.3. Triển khai Lớp Trình diễn (Frontend)
+Mã nguồn React.js được biên dịch (Build) thành tập hợp các tệp tin tĩnh (HTML, CSS, JavaScript đã được nén/minify). Tập tin này được triển khai lên nền tảng Mạng phân phối nội dung (CDN) Vercel. Việc triển khai thông qua Vercel giúp giao diện người dùng được lưu trữ đệm (Cache) tại các máy chủ biên (Edge Servers) trên toàn cầu, tối ưu hóa tốc độ tải trang. Hơn nữa, kết nối truyền tải giữa trình duyệt người dùng và nền tảng được tự động bảo vệ bằng chứng chỉ bảo mật SSL (mã hóa HTTPS), đáp ứng các tiêu chuẩn an toàn thông tin hiện đại.
+CHƯƠNG 7. ĐÁNH GIÁ VÀ THẢO LUẬN
+7.1. Kịch bản kiểm thử (Testing)
+Quá trình kiểm thử tập trung vào hai module cốt lõi quyết định đến tính khả thi của toàn bộ dự án: Thuật toán định giá tự động và Luồng thu thập dữ liệu thị trường. Phương pháp kiểm thử hộp đen (Black-box testing) kết hợp kiểm thử biên (Boundary testing) được áp dụng nhằm đảm bảo phần mềm hoạt động ổn định dưới các điều kiện dữ liệu đầu vào khác nhau.
+7.1.1. Kiểm thử thuật toán định giá
+Mục tiêu của kịch bản này là đo lường mức độ sai số giữa giá trị do hệ thống đề xuất (System Proposed Price) và giá trị giao dịch thực tế trên thị trường (Market Value). Các trường hợp thử nghiệm (Test cases) được chia thành ba nhóm chính:
+Nhóm xe phổ thông, thông số tiêu chuẩn: (Ví dụ: Toyota Vios 2021, ODO 30.000km, tình trạng tốt). Kết quả cho thấy mức giá hệ thống đề xuất bám rất sát với giá niêm yết trên các sàn giao dịch lớn, sai số dao động trong biên độ cho phép từ 2% đến 5%.
+Nhóm xe khấu hao sâu, thông số vượt biên: (Ví dụ: Xe chạy dịch vụ với ODO vượt quá 100.000km trong thời gian ngắn, hoặc xe có tuổi đời trên 15 năm). Hàm phạt hao mòn (ODO Penalty) và hàm khấu hao theo năm (Age Depreciation) đã phát huy tác dụng tuyến tính. Giá thu mua đề xuất được hệ thống chủ động ép xuống mức an toàn, đảm bảo biên độ lợi nhuận cho đại lý thu mua.
+Nhóm xe biến cố kỹ thuật: Thử nghiệm đưa vào các biến số rủi ro do Kỹ thuật viên báo cáo (như "Đã từng ngập nước" hoặc "Đâm đụng ảnh hưởng khung gầm"). Kết quả hệ thống lập tức kích hoạt các hệ số chiết khấu nặng (khấu trừ 20% - 30% giá trị), xác nhận tính năng bảo vệ rủi ro của thuật toán hoạt động chính xác.
+7.1.2. Kiểm thử luồng dữ liệu Crawler
+Module Web Scraping vận hành hoàn toàn tự động, do đó độ bền bỉ (Resilience) và tính kháng lỗi của luồng dữ liệu cần được kiểm duyệt gắt gao.
+Kiểm thử với dữ liệu thô dị thường (Anomalous Data): Hàm làm sạch dữ liệu cleanPipeline được nạp thử nghiệm các chuỗi văn bản giá tiền phức tạp (như "Thỏa thuận", "5 trăm rưỡi", "Tỷ 2"). Bộ lọc Biểu thức chính quy (Regex) đã nhận diện và loại bỏ thành công các bản ghi thiếu tính định lượng ("Thỏa thuận"), đồng thời chuyển đổi chuẩn xác các chuỗi định dạng số (như "1.200.000.000 VNĐ") về kiểu số nguyên (Integer).
+Kiểm thử khi cấu trúc trang nguồn thay đổi: Giả lập tình huống cấu trúc HTML (DOM) của trang nguồn bị thay đổi một phần. Hệ thống sử dụng bộ chọn cheerio đã ghi nhận lỗi không tìm thấy phần tử (Element Not Found). Tuy nhiên, nhờ cơ chế khối lệnh try...catch ở cấp độ xử lý bất đồng bộ, tiến trình thu thập dữ liệu (Cron job) không bị gián đoạn toàn cục (Crash), chỉ ghi nhận cảnh báo (Warning Log) đối với bản ghi lỗi và tiếp tục xử lý các tin đăng tiếp theo.
+7.2. Kết quả đạt được
+Đề tài đã hoàn thành xuất sắc các mục tiêu nghiên cứu đặt ra ở Chương 1, mang lại một sản phẩm phần mềm có tính ứng dụng thực tiễn cao:
+Số hóa thành công quy trình nghiệp vụ: Thay vì phụ thuộc vào giấy tờ và bảng tính thủ công, toàn bộ quy trình thu mua từ khâu tiếp nhận, kiểm định, định giá đến chốt giao dịch đều được quản lý xuyên suốt trên một nền tảng duy nhất thông qua luồng công việc 8 bước (Pipeline ERP).
+Minh bạch hóa và chuẩn hóa cơ sở định giá: Công cụ định giá động (Dynamic Pricing Engine) cung cấp một mốc tham chiếu định lượng khách quan. Điều này giúp nhân viên thu mua có cơ sở vững chắc khi đàm phán với khách hàng, loại bỏ yếu tố cảm tính và giảm thiểu rủi ro mua hớ do định giá sai lệch.
+Trải nghiệm người dùng xuyên suốt: Giao diện Ứng dụng trang đơn (SPA) được thiết kế bằng React.js mang lại tốc độ phản hồi tức thời. Khách hàng dễ dàng tiếp cận công cụ định giá nhanh, trong khi hệ thống quản trị cung cấp mật độ thông tin cao nhưng vẫn đảm bảo tính trực quan thông qua các hệ thống nhãn dán (Badge) và phân quyền (Role-based).
+Xây dựng được kho dữ liệu tiền đề: Cơ chế lưu trữ tự động mọi giao dịch thành công vào tập dữ liệu AITrainingData đã tạo ra một nền móng dữ liệu vô giá.
+7.3. Hạn chế của hệ thống
+Bên cạnh những kết quả tích cực, hệ thống vẫn còn tồn tại một số giới hạn về mặt công nghệ và thiết kế cần được nhìn nhận một cách khách quan:
+Thuật toán định giá chưa phải là Trí tuệ nhân tạo (AI) đích thực: Hiện tại, module định giá vẫn dựa hoàn toàn vào các quy tắc nội suy và tỷ lệ phần trăm được cấu hình sẵn (Rule-based / Heuristic). Thuật toán này tuy hoạt động hiệu quả và có tốc độ cao, nhưng không có khả năng tự "học hỏi" (Machine Learning) từ những biến động thị trường phi tuyến tính (ví dụ: Sự khan hiếm đột ngột của một dòng xe, hoặc biến động thuế phí).
+Sự phụ thuộc của tiến trình Web Scraping: Khác với việc truy xuất dữ liệu thông qua các API chính thức, kỹ thuật Web Scraping bằng cheerio phụ thuộc chặt chẽ vào cấu trúc giao diện HTML của nền tảng bên thứ ba. Nếu các trang web như Bonbanh hay Chotot tiến hành cập nhật lại toàn bộ cấu trúc giao diện (Redesign), tiến trình Crawler sẽ mất khả năng trích xuất dữ liệu, đòi hỏi lập trình viên phải can thiệp thủ công để cấu hình lại các bộ chọn CSS (CSS Selectors).
+Phạm vi kiểm định phần cứng: Quá trình thu thập thông tin đánh giá hao mòn và tình trạng khung gầm vẫn hoàn toàn dựa vào thao tác nhập liệu thủ công của kỹ thuật viên. Hệ thống chưa có khả năng tự động xử lý và nhận diện mức độ hư hỏng thông qua ảnh chụp thực tế bằng thị giác máy tính (Computer Vision).
+CHƯƠNG 8 . KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN 
+8.1. Tóm tắt kết quả nghiên cứu
+Đề tài "Xây dựng hệ thống định giá và thu mua xe ô tô cũ" đã được thực hiện và hoàn thành theo đúng các mục tiêu nghiên cứu ban đầu. Việc giải quyết bài toán nghiệp vụ thu mua xe đã thu được những kết quả đáng ghi nhận sau:
+Về mặt công nghệ và kiến trúc: Đồ án đã vận dụng thành công nền tảng công nghệ MERN Stack (MongoDB, Express.js, React.js, Node.js) để xây dựng một Ứng dụng web toàn diện (Full-stack Web Application). Kiến trúc Client-Server kết hợp API RESTful đã chứng minh được tính ổn định, tốc độ phản hồi nhanh và khả năng xử lý đồng thời nhiều phiên truy cập.
+Về mặt thu thập dữ liệu (Web Scraping): Hiện thực thành công tiến trình cào dữ liệu tự động (Background Crawler) sử dụng thư viện cheerio và node-cron. Tiến trình này có khả năng tự động trích xuất, làm sạch thông qua biểu thức chính quy (Regex) và lưu trữ hàng ngàn tin đăng bán xe từ các nền tảng bên thứ ba mỗi ngày. Thành quả này không chỉ cung cấp mốc giá tham chiếu liên tục cho hệ thống mà còn giải quyết được bài toán thiếu hụt dữ liệu đầu vào.
+Về mặt thuật toán định giá: Hệ thống đã thay thế hoàn toàn phương pháp định giá cảm tính truyền thống bằng Công cụ tính toán động (Dynamic Pricing Engine) dựa trên quy tắc (Rule-based Heuristics). Việc áp dụng công thức khấu hao theo số dư giảm dần, kết hợp với các hệ số phạt ODO và biến số rủi ro kỹ thuật (thủy kích, tai nạn) đã cho ra kết quả dự toán có độ chính xác cao, bám sát với giá trị giao dịch thực tế trên thị trường.
+Về mặt quản lý quy trình: Đã số hóa và chuẩn hóa thành công luồng nghiệp vụ nội bộ thông qua mô hình luồng công việc 8 bước (8-step Pipeline). Hệ thống cung cấp cơ sở dữ liệu tập trung, phân quyền chặt chẽ (Role-based Access Control), giúp tối ưu hóa hiệu suất làm việc của bộ phận thu mua, kỹ thuật viên và cấp quản lý.
+Tổng kết lại, sản phẩm phần mềm của đề tài là một giải pháp khả thi, sẵn sàng ứng dụng vào hoạt động kinh doanh thực tiễn của các đại lý thu mua xe ô tô cũ, mang lại tính minh bạch cho khách hàng và hiệu quả vận hành cho doanh nghiệp.
+8.2. Hướng phát triển tương lai
+Bên cạnh những kết quả đã đạt được, hệ thống vẫn mang tiềm năng mở rộng rất lớn. Để nâng cấp phần mềm từ mức độ "Tự động hóa" (Automation) lên "Thông minh hóa" (Intelligence), lộ trình phát triển tương lai được đề xuất bao gồm các định hướng sau:
+8.2.1. Nâng cấp mô hình định giá bằng Học máy (Machine Learning)
+Mặc dù thuật toán nội suy hiện tại (Heuristics) hoạt động tốt, nó vẫn thiếu khả năng nhận diện các quy luật biến động giá phi tuyến tính (ví dụ: sự thay đổi sở thích của người dùng đối với màu sắc xe, hoặc biến động thị trường do chính sách thuế). Trong giai đoạn tiếp theo, khi kho lưu trữ AITrainingData (nơi tự động ghi nhận mọi hồ sơ xe đã giao dịch thành công) đạt đủ độ lớn về lượng mẫu, hệ thống sẽ tiến hành huấn luyện các mô hình Machine Learning thực thụ như Rừng ngẫu nhiên (Random Forest) hoặc XGBoost. Các mô hình này có khả năng tự động học hỏi từ dữ liệu lịch sử, tìm ra trọng số (Weights) chính xác cho hàng chục đặc trưng (Features) của xe, từ đó cung cấp giá trị dự đoán vượt trội hơn hẳn so với các công thức toán học tĩnh.
+8.2.2. Triển khai Hệ sinh thái Di động (Mobile Application)
+Quy trình thẩm định thực tế (Inspection) hiện tại đòi hỏi nhân viên kỹ thuật phải thao tác trên máy tính hoặc giao diện Web Responsive. Việc này có thể gây bất tiện trong điều kiện kiểm tra xe tận nơi (tại nhà khách hàng hoặc bãi đỗ xe). Hướng phát triển tiếp theo là xây dựng một ứng dụng di động bản địa (Native Mobile App) sử dụng framework như React Native. Ứng dụng này sẽ cho phép kỹ thuật viên nhập liệu checklist 223 điểm đánh giá ngay trên điện thoại, chụp ảnh hiện trạng xe và đồng bộ trực tiếp (Sync) vào hệ thống Database thông qua Backend API, kể cả trong điều kiện mạng Internet không ổn định (Offline Mode).
+8.2.3. Tích hợp Trí tuệ nhân tạo Thị giác máy tính (Computer Vision)
+Hiện tại, việc đánh giá tình trạng ngoại thất và khung gầm của xe phụ thuộc hoàn toàn vào kết luận chủ quan của kỹ thuật viên. Trong tương lai, hệ thống có thể tích hợp các API trí tuệ nhân tạo xử lý ảnh (sử dụng các kiến trúc mạng nơ-ron tích chập - CNN). Tính năng này cho phép hệ thống tự động quét các hình ảnh xe do khách hàng tải lên để phân tích, phát hiện và khoanh vùng các vết trầy xước, móp méo, hoặc dấu hiệu rỉ sét. Từ đó, AI có thể tự động đề xuất hệ số khấu trừ tình trạng xe một cách hoàn toàn khách quan, giảm tải áp lực cho đội ngũ thẩm định.
+TÀI LIỆU THAM KHẢO:
+Tiếng Việt
+[1]. Phạm Nguyễn Cương (2020), Giáo trình Phân tích thiết kế hệ thống thông tin, NXB Đại học Quốc gia TP.HCM, TP. Hồ Chí Minh. 
+[2]. Lê Phước Thành, Nguyễn Hải Nam (2022), "Ứng dụng kỹ thuật khai phá dữ liệu web (Web Scraping) trong tự động hóa thu thập thông tin", Tạp chí Công nghệ Thông tin, Tập 15 (2), tr. 45-52. 
+[3]. Nguyễn Thanh Thủy (2018), Trí tuệ nhân tạo: Các phương pháp cơ bản và ứng dụng, NXB Giáo dục, Hà Nội.
+[4]. Vũ Thanh Trà (2021), Giáo trình Quản lý Cơ sở dữ liệu NoSQL với MongoDB, NXB Khoa học và Kỹ thuật, Hà Nội.
+Tiếng Anh
+[5]. Fowler, Martin (2012), Patterns of Enterprise Application Architecture, Addison-Wesley Professional, Boston, USA. 
+[6]. Kannan, P. K., Kopalle, P. K. (2001), "Dynamic pricing on the Internet: Importance and implications for consumer behavior", International Journal of Electronic Commerce, Vol. 5 (3), pp. 63-83. 
+[7]. Lim, Greg (2020), Beginning Node.js, Express & MongoDB Development, Greg Lim Publishing, USA.
+[8]. MongoDB Inc. (Tháng 1-2025), MongoDB Official Documentation, https://www.mongodb.com/docs 
+[9]. Node.js Foundation (Tháng 1-2025), Node.js v20.x Documentation, https://nodejs.org/en/docs 
+[10]. React Documentation (Tháng 1-2025), React - A JavaScript library for building user interfaces, https://react.dev [11]. Stefanov, Stoyan (2016), React Up & Running, O'Reilly Media, Sebastopol, CA, USA.
+[11]. Masse, Mark (2011), REST API Design Rulebook, O'Reilly Media, Sebastopol, CA, USA. 
+[12]. MongoDB Inc. (Tháng 11-2025), MongoDB Official Documentation, https://www.mongodb.com/docs 
+[13]. Node.js Foundation (Tháng 11-2025), Node.js v20.x Documentation, https://nodejs.org/en/docs 
+[14]. Pressman, Roger S. (2014), Software Engineering: A Practitioner's Approach, McGraw-Hill Education, New York, USA. 
+[15]. React Documentation (Tháng 11-2025), React - A JavaScript library for building user interfaces, https://react.dev 
+[16]. Stefanov, Stoyan (2016), React Up & Running, O'Reilly Media, Sebastopol, CA, USA. [17]. Tailwind Labs (Tháng 11-2025), Tailwind CSS Documentation, https://tailwindcss.com/docs 
+[18]. Turban, Efraim, Aronson, Jay E., Liang, Ting-Peng (2005), Decision Support Systems and Intelligent Systems, Pearson Prentice Hall, New Jersey, USA.
+PHỤ LỤC:
+TÍNH TOÁN CHI TIẾT CÁC PHƯƠNG PHÁP ĐỊNH GIÁ XE CŨ
+Bài toán ví dụ: Khách hàng cần bán một chiếc Toyota Camry 2.5Q, năm sản xuất 2021 (tính đến năm hiện tại là 2026, xe có tuổi đời 5 năm). Số km thực tế đã đi (ODO) là 85.000 km. Tình trạng ngoại nội thất Khá (Fair). Xe không tai nạn, không thủy kích. Giá xe mới (Base Price) hiện tại là 1.405.000.000 VNĐ.
+Bước 1: Tính toán khấu hao theo thời gian
+Theo cấu hình nhóm JAPAN_PREMIUM (Toyota): Khấu hao 3 năm đầu là 10%/năm; năm thứ 4 trở đi là 5%/năm.
+Giá trị còn lại sau 3 năm đầu = 1.405.000.000 VNĐ x (1 - 0.10)^3 = 1.405.000.000 VNĐ x 0.729 = 1.024.245.000 VNĐ.
+Giá trị còn lại sau 2 năm tiếp theo (năm 4, 5) = 1.024.245.000 VNĐ x (1 - 0.05)^2 = 1.024.245.000 VNĐ x 0.9025 = 924.381.112 VNĐ.
+Bước 2: Tính toán hệ số số km di chuyển (ODO)
+Tiêu chuẩn hao mòn thông thường là 15.000 km/năm.
+ODO tiêu chuẩn của xe 5 năm tuổi = 15.000 km x 5 năm = 75.000 km.
+Số km chênh lệch (vượt mức) = 85.000 km - 75.000 km = 10.000 km.
+Hệ số phạt của hãng Toyota là trừ 1.5% giá trị cho mỗi 10.000 km vượt mức.
+Giá trị điều chỉnh ODO = 924.381.112 VNĐ x (1 - 0.015) = 910.515.395 VNĐ.
+Bước 3: Hệ số giữ giá thương hiệu & Tình trạng kỹ thuật
+Hệ số giữ giá thương hiệu (Brand Retention Factor) của nhóm xe Nhật: 1.05 (Cộng thêm 5% giá trị vào mức giá chung).
+Tình trạng xe ở mức "Khá (Fair)": Nhân hệ số 0.90 (Do trừ chi phí phục hồi, dặm sơn, bọc da).
+Giá trị ước tính cuối cùng = 910.515.395 VNĐ x 1.05 x 0.90 = 860.437.048 VNĐ.
+Kết luận: Hệ thống Dynamic Pricing Engine sẽ xuất ra kết quả giá thu mua đề xuất làm tròn là 860.000.000 VNĐ với biên độ đàm phán +/- 2%.

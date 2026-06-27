@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /internal/
+Disallow: /technician/
+Disallow: /manager/
+
+# Thay YOUR_DOMAIN.com bằng tên miền thực tế khi đưa lên Production
+Sitemap: https://api.yourdomain.com/sitemap.xml
